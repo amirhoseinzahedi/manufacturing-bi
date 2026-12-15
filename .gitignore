@@ -240,3 +240,4 @@ obj/
 # Generated data (reproducible from the generator, not committed)
 data/raw/*.csv
 data/real/*.csv
+data/_ground_truth/
