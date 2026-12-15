@@ -1,0 +1,9 @@
+defect_code,defect_name
+D01,Dimensional deviation
+D02,Surface scratch
+D03,Crack
+D04,Weld defect
+D05,Paint defect
+D06,Contamination
+D07,Assembly error
+D08,Other

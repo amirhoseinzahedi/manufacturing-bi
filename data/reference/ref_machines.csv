@@ -1,0 +1,13 @@
+machine_code,machine_name,line_code,install_year
+M01,Stamping - Machine 1,L1,2012
+M02,Stamping - Machine 2,L1,2020
+M03,Stamping - Machine 3,L1,2019
+M04,Molding - Machine 1,L2,2016
+M05,Molding - Machine 2,L2,2016
+M06,Molding - Machine 3,L2,2021
+M07,Welding - Machine 1,L3,2012
+M08,Welding - Machine 2,L3,2019
+M09,Welding - Machine 3,L3,2014
+M10,Assembly and Packing - Machine 1,L4,2013
+M11,Assembly and Packing - Machine 2,L4,2017
+M12,Assembly and Packing - Machine 3,L4,2022

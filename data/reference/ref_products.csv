@@ -1,0 +1,9 @@
+product_code,product_name,line_code,ideal_cycle_sec,unit_price,unit_cost
+P01,Bracket S,L1,22,4.5,2.99
+P02,Bracket L,L1,28,6.0,4.01
+P03,Housing A,L2,35,9.5,5.41
+P04,Housing B,L2,40,11.0,6.79
+P05,Frame X,L3,48,14.0,8.48
+P06,Frame Y,L3,55,16.5,11.37
+P07,Panel M,L4,30,8.0,5.17
+P08,Panel L,L4,38,10.5,7.07

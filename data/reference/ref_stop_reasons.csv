@@ -1,0 +1,12 @@
+reason_code,reason_name,category,is_failure
+R01,Changeover,Planned,0
+R02,Planned maintenance,Planned,0
+R03,Mechanical failure,Unplanned,1
+R04,Electrical failure,Unplanned,1
+R05,Material shortage,Unplanned,0
+R06,Jam / blockage,Unplanned,0
+R07,Tool change,Planned,0
+R08,Quality adjustment,Unplanned,0
+R09,Operator absence,Unplanned,0
+R10,Waiting for maintenance,Unplanned,0
+R11,Sensor / control fault,Unplanned,1
