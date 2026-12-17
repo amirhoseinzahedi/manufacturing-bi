@@ -36,16 +36,16 @@ Details, grain of every table and design decisions: [docs/data_model.md](docs/da
 | Plant operations (production, downtime, quality, sales) | **Synthetic**, generated with a fixed seed | No public dataset has this full structure. Known data-quality problems can be injected on purpose to prove the pipeline finds them. |
 | Machine-failure analysis | **Public dataset**: AI4I 2020 Predictive Maintenance (UCI, CC BY 4.0) | An independent, widely known source. UCI describes it as synthetic data modelled on real predictive-maintenance data. |
 
-All plant data is fictional and unrelated to any real company. The public dataset is kept in a separate part of the warehouse and is never presented as plant data.
+All plant data is fictional and unrelated to any real company. The public dataset is kept in a separate part of the warehouse and is never presented as plant data. See [docs/public_data.md](docs/public_data.md).
 
 ## Repository layout
 
 | Folder | Content |
 |---|---|
-| `docs/` | requirements, data model |
+| `docs/` | requirements, data model, public dataset notes |
 | `sql/` | database, schema, dimension, fact and date-dimension scripts (run in numeric order) |
 | `scripts/` | helper scripts (date dimension generator) |
-| `data_generator/` | synthetic plant data generator (planned) |
+| `data_generator/` | synthetic plant data generator |
 | `ssis/`, `ssas/`, `powerbi/` | ETL packages, Tabular model, report (planned) |
 | `python_alerts/`, `knime/` | anomaly detection, data-quality workflow (planned) |
 | `data/` | raw, reference and public data (generated or downloaded, not committed) |
@@ -62,6 +62,15 @@ Requirements: SQL Server 2022 Developer, SQL Server Management Studio, Python 3.
    pip install -r requirements.txt
    python scripts/generate_dim_date.py
    ```
+3. Generate the synthetic plant data and validate it:
+   ```bash
+   python data_generator/generate_plant_data.py --out data
+   python data_generator/validate_generated_data.py --data data
+   ```
+4. Download the public dataset:
+   ```bash
+   python scripts/download_ai4i.py
+   ```
 
 All scripts can be run more than once without creating duplicates.
 
@@ -69,7 +78,7 @@ All scripts can be run more than once without creating duplicates.
 
 - [x] v0.1 Business requirements
 - [x] v0.2 Data warehouse: schemas, dimensions, facts, date dimension with Jalali calendar
-- [ ] v0.3 Synthetic data generator and public dataset
+- [x] v0.3 Synthetic data generator and public dataset
 - [ ] v0.4 SSIS ETL with data-quality log and incremental load
 - [ ] v0.5 SSAS Tabular model and DAX measures
 - [ ] v0.6 Power BI dashboard with Row-Level Security
@@ -82,3 +91,4 @@ To be written when the analysis is complete.
 ## Author
 
 Amirhosein Zahedi · Data Analyst · [GitHub](https://github.com/amirhoseinzahedi)
+
