@@ -42,3 +42,14 @@ The file is saved as `data/real/ai4i2020.csv` and is **not** committed (see `.gi
 ## Data-quality notes (completed after the first load)
 - Failures are rare (about 3% of rows), so accuracy alone is a misleading metric; use precision, recall and PR-AUC.
 - The label `Machine failure` and the five failure modes should be checked for consistency. The profile printed by the download script shows how many rows disagree.
+
+## Profile of the downloaded file
+| | |
+|---|---|
+| SHA-256 | `dc6630cd9b1f0f853922fad78a1b6436570d3f1ec863f1dd5c4340ac56bc8a8e` |
+| Rows / columns | 10,000 / 14 |
+| Empty cells | 0 |
+| `Machine failure = 1` | 339 rows (3.39%) |
+| Rows with at least one failure mode | 348 |
+| Rows where the label and the failure modes disagree | 27 |
+| Product types | L 6,000, M 2,997, H 1,003 |
