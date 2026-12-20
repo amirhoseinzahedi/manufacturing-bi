@@ -1,0 +1,1455 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/20/2026 10:41:11 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AMIRHOSEIN-LPC"
+  DTS:CreatorName="AMIRHOSEIN-LPC\Amirhosein-PC"
+  DTS:DTSID="{66597B38-A4BA-4D35-A94C-38F5F7414BDC}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_Stg_Production"
+  DTS:PackageType="5"
+  DTS:VersionBuild="31"
+  DTS:VersionGUID="{1E0AC24A-97E9-4FC4-9E64-EF33B4CEA19D}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ManufacturingBI]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{F0EC6F07-BEFC-4649-BC21-DA7A2BD529FE}"
+      DTS:ObjectName="ManufacturingBI">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AMIRHOSEIN-LPC\SQLSERVER2022;Initial Catalog=ManufacturingBI;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{F0EC6F07-BEFC-4649-BC21-DA7A2BD529FE}AMIRHOSEIN-LPC\SQLSERVER2022.ManufacturingBI;Trust Server Certificate=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[raw_production_csv]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{E3140A3C-29D1-4707-A7BE-E55B51E7F6CB}"
+      DTS:ObjectName="raw_production_csv">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="E:\work\#Resume\manufacturing-bi\manufacturing-bi\data\raw\raw_production.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="record_id"
+              DTS:DTSID="{A35EA290-76B6-43CA-8B60-D12ACE6AF91C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="prod_date"
+              DTS:DTSID="{DCE8E1C4-9CD2-4337-AAFB-B773A032676D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="machine_code"
+              DTS:DTSID="{90F41B2B-FB66-4772-A5A5-08CC150B977D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="shift_code"
+              DTS:DTSID="{1A7B8EC3-1633-45EE-90B5-380210F8A739}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="line_code"
+              DTS:DTSID="{4D9DD0E6-5998-42D1-AD58-A30AE808E72C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="product_code"
+              DTS:DTSID="{E0103756-5EAC-4A8B-9C98-E48132DE954D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="planned_minutes"
+              DTS:DTSID="{8332C26B-1BDE-485C-BBD2-7AD0E811C542}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="run_minutes"
+              DTS:DTSID="{33AC92D5-BDF4-4A02-9197-9B9FFE57159D}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="ideal_cycle_sec"
+              DTS:DTSID="{A220C25F-9501-465D-9A46-DDCB2C432ECF}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="total_count"
+              DTS:DTSID="{01B0876F-6AA5-4DF7-AC7E-5378C0FD4BD2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="good_count"
+              DTS:DTSID="{49068211-641A-448B-B822-327A345B856E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="scrap_count"
+              DTS:DTSID="{9A8CD051-9026-40D4-866E-956EF9AE1D26}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="100"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="source_load_date"
+              DTS:DTSID="{3C26B8D6-DF0C-41AA-8DE8-3FD5FCF51FDF}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load raw_production"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{2364C95A-FFDF-45FC-9515-8F888EE5173F}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load raw_production"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load raw_production\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[record_id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="record_id"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[record_id]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[prod_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="prod_date"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[prod_date]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[machine_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="machine_code"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[machine_code]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[shift_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="shift_code"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[shift_code]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[line_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="line_code"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[line_code]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[product_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="product_code"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[planned_minutes]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="planned_minutes"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[planned_minutes]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[run_minutes]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="run_minutes"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[run_minutes]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[ideal_cycle_sec]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="ideal_cycle_sec"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[ideal_cycle_sec]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[total_count]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="total_count"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[total_count]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[good_count]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="good_count"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[good_count]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[scrap_count]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="scrap_count"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[scrap_count]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input].Columns[source_load_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="source_load_date"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[source_load_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[record_id_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[record_id_converted]"
+                      name="record_id_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[record_id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[prod_date_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[prod_date_converted]"
+                      name="prod_date_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[prod_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[machine_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[machine_code_converted]"
+                      name="machine_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[machine_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[shift_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[shift_code_converted]"
+                      name="shift_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[shift_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[line_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[line_code_converted]"
+                      name="line_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[line_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[product_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[product_code_converted]"
+                      name="product_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[planned_minutes_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[planned_minutes_converted]"
+                      name="planned_minutes_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[planned_minutes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[run_minutes_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[run_minutes_converted]"
+                      name="run_minutes_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[run_minutes]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[ideal_cycle_sec_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[ideal_cycle_sec_converted]"
+                      name="ideal_cycle_sec_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[ideal_cycle_sec]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[total_count_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[total_count_converted]"
+                      name="total_count_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[total_count]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[good_count_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[good_count_converted]"
+                      name="good_count_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[good_count]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[scrap_count_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[scrap_count_converted]"
+                      name="scrap_count_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[scrap_count]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[source_load_date_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[source_load_date_converted]"
+                      name="source_load_date_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[source_load_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load raw_production\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load raw_production\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[raw_production_csv]"
+                  connectionManagerRefId="Package.ConnectionManagers[raw_production_csv]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[record_id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[record_id]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[record_id]"
+                      name="record_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[prod_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[prod_date]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[prod_date]"
+                      name="prod_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[machine_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[machine_code]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[machine_code]"
+                      name="machine_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[shift_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[shift_code]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[shift_code]"
+                      name="shift_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[line_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[line_code]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[line_code]"
+                      name="line_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[product_code]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]"
+                      name="product_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[planned_minutes]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[planned_minutes]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[planned_minutes]"
+                      name="planned_minutes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[run_minutes]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[run_minutes]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[run_minutes]"
+                      name="run_minutes"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[ideal_cycle_sec]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ideal_cycle_sec]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[ideal_cycle_sec]"
+                      name="ideal_cycle_sec"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[total_count]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[total_count]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[total_count]"
+                      name="total_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[good_count]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[good_count]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[good_count]"
+                      name="good_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[scrap_count]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[scrap_count]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[scrap_count]"
+                      name="scrap_count"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[source_load_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[source_load_date]"
+                      length="100"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].Columns[source_load_date]"
+                      name="source_load_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[record_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="record_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[prod_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="prod_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[machine_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="machine_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[shift_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="shift_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[line_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="line_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[product_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="product_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[planned_minutes]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="planned_minutes" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[run_minutes]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="run_minutes" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[ideal_cycle_sec]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="ideal_cycle_sec" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[total_count]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="total_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[good_count]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="good_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[scrap_count]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="scrap_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[source_load_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="100"
+                      name="source_load_date" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load raw_production\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[raw_production]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load raw_production\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[ManufacturingBI]"
+                  connectionManagerRefId="Package.ConnectionManagers[ManufacturingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[record_id_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="record_id_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[record_id]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[record_id_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[prod_date_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="prod_date_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[prod_date]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[prod_date_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[machine_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="machine_code_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[machine_code]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[machine_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[shift_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="shift_code_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[shift_code]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[shift_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[line_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="line_code_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[line_code]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[line_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="product_code_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_code]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[product_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[planned_minutes_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="planned_minutes_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[planned_minutes]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[planned_minutes_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[run_minutes_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="run_minutes_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[run_minutes]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[run_minutes_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[ideal_cycle_sec_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="ideal_cycle_sec_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ideal_cycle_sec]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[ideal_cycle_sec_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[total_count_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="total_count_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[total_count]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[total_count_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[good_count_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="good_count_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[good_count]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[good_count_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[source_load_date_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="source_load_date_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[source_load_date]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[source_load_date_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[scrap_count_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="scrap_count_converted"
+                      externalMetadataColumnId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[scrap_count]"
+                      lineageId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output].Columns[scrap_count_converted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[record_id]"
+                      dataType="wstr"
+                      length="100"
+                      name="record_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[prod_date]"
+                      dataType="wstr"
+                      length="100"
+                      name="prod_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[machine_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="machine_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[shift_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="shift_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[line_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="line_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="product_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[planned_minutes]"
+                      dataType="wstr"
+                      length="100"
+                      name="planned_minutes" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[run_minutes]"
+                      dataType="wstr"
+                      length="100"
+                      name="run_minutes" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[ideal_cycle_sec]"
+                      dataType="wstr"
+                      length="100"
+                      name="ideal_cycle_sec" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[total_count]"
+                      dataType="wstr"
+                      length="100"
+                      name="total_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[good_count]"
+                      dataType="wstr"
+                      length="100"
+                      name="good_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[scrap_count]"
+                      dataType="wstr"
+                      length="100"
+                      name="scrap_count" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[source_load_date]"
+                      dataType="wstr"
+                      length="100"
+                      name="source_load_date" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load raw_production\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_production\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_production\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_production\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load raw_production.Paths[Data Conversion Output]"
+              endId="Package\Load raw_production\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Load raw_production\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load raw_production.Paths[Flat File Source Output]"
+              endId="Package\Load raw_production\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\Load raw_production\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate stg_raw_production"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{7C5435F8-C392-4A77-A5D7-B502A02DAE99}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate stg_raw_production"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{F0EC6F07-BEFC-4649-BC21-DA7A2BD529FE}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.raw_production"
+          SQLTask:CodePage="65001" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{C9B6F3DB-5797-4729-B76B-234BD2C0AA61}"
+      DTS:From="Package\Truncate stg_raw_production"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load raw_production" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="178,42"
+          Id="Package\Load raw_production"
+          TopLeft="273.5,157" />
+        <NodeLayout
+          Size="217.5,42"
+          Id="Package\Truncate stg_raw_production"
+          TopLeft="249.5,39" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="360.375,81">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,76"
+              Start="0,0"
+              End="0,68.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load raw_production">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151,42"
+          Id="Package\Load raw_production\Flat File Source"
+          TopLeft="271.5,20.5" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Load raw_production\OLE DB Destination"
+          TopLeft="264.5,177.5" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Load raw_production\Data Conversion"
+          TopLeft="273.5,102.5" />
+        <EdgeLayout
+          Id="Package\Load raw_production.Paths[Flat File Source Output]"
+          TopLeft="349.25,62.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,40"
+              Start="0,0"
+              End="0,32.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,32.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load raw_production.Paths[Data Conversion Output]"
+          TopLeft="350.75,144.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,33"
+              Start="0,0"
+              End="0,25.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load raw_production\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

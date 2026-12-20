@@ -241,3 +241,5 @@ obj/
 data/raw/*.csv
 data/real/*.csv
 data/_ground_truth/
+
+.vs/
