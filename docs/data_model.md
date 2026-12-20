@@ -229,7 +229,7 @@ Note: the UCI documentation describes this dataset as synthetic data modelled on
 | Schema | Purpose |
 |---|---|
 | `stg` | Staging tables: raw copies of the source files, loaded as-is |
-| `etl` | Control tables: `etl_batch` (one row per run), `dq_log` (every rejected or corrected row with reason), `dq_rejected_rows` (quarantine) |
+| `etl` | Control tables: `etl_batch`, `dq_rule`, `dq_log`, `dq_rejected_rows`, `reconciliation` |
 | `dwh` | The star schema in this document |
 
 ## 7. Questions and answers (interview preparation)
