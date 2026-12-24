@@ -1,0 +1,12 @@
+﻿<?xml version="1.0"?>
+<DTS:ConnectionManager xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:ObjectName="ManufacturingBI"
+  DTS:DTSID="{3A00C052-BACC-4356-9703-68FD743EB201}"
+  DTS:CreationName="OLEDB">
+  <DTS:ObjectData>
+    <DTS:ConnectionManager
+      DTS:ConnectRetryCount="1"
+      DTS:ConnectRetryInterval="5"
+      DTS:ConnectionString="Data Source=AMIRHOSEIN-LPC\SQLSERVER2022;Initial Catalog=ManufacturingBI;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3A00C052-BACC-4356-9703-68FD743EB201}AMIRHOSEIN-LPC\SQLSERVER2022.ManufacturingBI;Trust Server Certificate=True;" />
+  </DTS:ObjectData>
+</DTS:ConnectionManager>

@@ -11,23 +11,11 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Load_Stg_DowntimeEvents"
   DTS:PackageType="5"
-  DTS:VersionBuild="48"
-  DTS:VersionGUID="{31259D0B-A688-4A3D-8288-9D494D8D35E6}">
+  DTS:VersionBuild="49"
+  DTS:VersionGUID="{9691ECD0-1998-4215-A2D9-4E6955BFA95C}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
-    <DTS:ConnectionManager
-      DTS:refId="Package.ConnectionManagers[ManufacturingBI]"
-      DTS:CreationName="OLEDB"
-      DTS:DTSID="{3A00C052-BACC-4356-9703-68FD743EB201}"
-      DTS:ObjectName="ManufacturingBI">
-      <DTS:ObjectData>
-        <DTS:ConnectionManager
-          DTS:ConnectRetryCount="1"
-          DTS:ConnectRetryInterval="5"
-          DTS:ConnectionString="Data Source=AMIRHOSEIN-LPC\SQLSERVER2022;Initial Catalog=ManufacturingBI;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3A00C052-BACC-4356-9703-68FD743EB201}AMIRHOSEIN-LPC\SQLSERVER2022.ManufacturingBI;Trust Server Certificate=True;" />
-      </DTS:ObjectData>
-    </DTS:ConnectionManager>
     <DTS:ConnectionManager
       DTS:refId="Package.ConnectionManagers[raw_downtime_events_csv]"
       DTS:CreationName="FLATFILE"
@@ -824,8 +812,8 @@
               <connections>
                 <connection
                   refId="Package\Load raw_downtime_events\OLE DB Destination.Connections[OleDbConnection]"
-                  connectionManagerID="Package.ConnectionManagers[ManufacturingBI]"
-                  connectionManagerRefId="Package.ConnectionManagers[ManufacturingBI]"
+                  connectionManagerID="{3A00C052-BACC-4356-9703-68FD743EB201}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ManufacturingBI]"
                   description="The OLE DB runtime connection used to access the database."
                   name="OleDbConnection" />
               </connections>
