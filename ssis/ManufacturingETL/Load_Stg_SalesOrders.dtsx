@@ -1,0 +1,1301 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/20/2026 10:41:11 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AMIRHOSEIN-LPC"
+  DTS:CreatorName="AMIRHOSEIN-LPC\Amirhosein-PC"
+  DTS:DTSID="{64F083D2-4278-45C1-AD8B-D2336D16D64F}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_Stg_SalesOrders"
+  DTS:PackageType="5"
+  DTS:VersionBuild="55"
+  DTS:VersionGUID="{FC259160-197B-4B30-9F22-39255C248A95}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ManufacturingBI]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{BCA0B07A-B315-4CD7-9E41-FF3477AA7F5C}"
+      DTS:ObjectName="ManufacturingBI">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AMIRHOSEIN-LPC\SQLSERVER2022;Initial Catalog=ManufacturingBI;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{BCA0B07A-B315-4CD7-9E41-FF3477AA7F5C}AMIRHOSEIN-LPC\SQLSERVER2022.ManufacturingBI;Trust Server Certificate=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[raw_sales_orders_csv]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{5698CE6F-94C0-4510-BE47-D6ED60A19502}"
+      DTS:ObjectName="raw_sales_orders_csv">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="E:\work\#Resume\manufacturing-bi\manufacturing-bi\data\raw\raw_sales_orders.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_id"
+              DTS:DTSID="{B9537530-3FDC-4D9D-A431-C0D006583561}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="customer_code"
+              DTS:DTSID="{1F15869D-CF3E-47CB-AEA3-95116ECB5CE2}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="product_code"
+              DTS:DTSID="{C08250C6-DD7B-478D-AD97-E2E0E8A1ED44}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_date"
+              DTS:DTSID="{4B89FA7C-DC40-4C2E-9A3B-3804E55B9B16}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="promised_date"
+              DTS:DTSID="{0DA431F1-8AFB-49A2-AF22-ACEABFF5465E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="delivery_date"
+              DTS:DTSID="{DF319D65-0E47-4920-8032-339208EEA239}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="qty_ordered"
+              DTS:DTSID="{22125A1C-DD85-4ADB-B70A-768C0F8699B6}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="qty_delivered"
+              DTS:DTSID="{055C6796-3CFB-41F8-95A6-3A352690A976}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="unit_price"
+              DTS:DTSID="{4934DA7D-4D7E-4F39-9026-1685506099F9}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="order_status"
+              DTS:DTSID="{3EC396E5-4394-49EA-9CB6-E70AB9A12FF1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="last_updated_date"
+              DTS:DTSID="{76576D9B-5F61-4DFB-8036-DE8978871228}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load raw_sales_orders"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{26833284-ECEB-4F9E-90EE-42570F63D297}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load raw_sales_orders"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load raw_sales_orders\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[order_id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_id"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_id]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[customer_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="customer_code"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[customer_code]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[product_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="product_code"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[order_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_date"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_date]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[promised_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="promised_date"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[promised_date]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[delivery_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="delivery_date"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[delivery_date]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[qty_ordered]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="qty_ordered"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[qty_ordered]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[qty_delivered]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="qty_delivered"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[qty_delivered]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[unit_price]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="unit_price"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[unit_price]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[order_status]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="order_status"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_status]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input].Columns[last_updated_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="last_updated_date"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[last_updated_date]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_id_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_id_converted]"
+                      name="order_id_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[customer_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[customer_code_converted]"
+                      name="customer_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[customer_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[product_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[product_code_converted]"
+                      name="product_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_date_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_date_converted]"
+                      name="order_date_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[promised_date_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[promised_date_converted]"
+                      name="promised_date_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[promised_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[delivery_date_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[delivery_date_converted]"
+                      name="delivery_date_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[delivery_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[qty_ordered_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[qty_ordered_converted]"
+                      name="qty_ordered_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[qty_ordered]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[qty_delivered_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[qty_delivered_converted]"
+                      name="qty_delivered_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[qty_delivered]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[unit_price_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[unit_price_converted]"
+                      name="unit_price_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[unit_price]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_status_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_status_converted]"
+                      name="order_status_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_status]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[last_updated_date_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[last_updated_date_converted]"
+                      name="last_updated_date_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[last_updated_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load raw_sales_orders\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load raw_sales_orders\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[raw_sales_orders_csv]"
+                  connectionManagerRefId="Package.ConnectionManagers[raw_sales_orders_csv]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[order_id]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_id]"
+                      name="order_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[customer_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[customer_code]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[customer_code]"
+                      name="customer_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[product_code]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[product_code]"
+                      name="product_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[order_date]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_date]"
+                      name="order_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[promised_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[promised_date]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[promised_date]"
+                      name="promised_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[delivery_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[delivery_date]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[delivery_date]"
+                      name="delivery_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[qty_ordered]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[qty_ordered]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[qty_ordered]"
+                      name="qty_ordered"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[qty_delivered]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[qty_delivered]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[qty_delivered]"
+                      name="qty_delivered"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[unit_price]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[unit_price]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[unit_price]"
+                      name="unit_price"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_status]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[order_status]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[order_status]"
+                      name="order_status"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[last_updated_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[last_updated_date]"
+                      length="50"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].Columns[last_updated_date]"
+                      name="last_updated_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[order_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="order_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[customer_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="customer_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[product_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="product_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[order_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="order_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[promised_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="promised_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[delivery_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="delivery_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[qty_ordered]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="qty_ordered" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[qty_delivered]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="qty_delivered" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[unit_price]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="unit_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[order_status]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="order_status" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[last_updated_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="last_updated_date" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load raw_sales_orders\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[raw_sales_orders]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load raw_sales_orders\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[ManufacturingBI]"
+                  connectionManagerRefId="Package.ConnectionManagers[ManufacturingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[order_id_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="order_id_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_id_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[customer_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="customer_code_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_code]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[customer_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[product_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="product_code_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_code]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[product_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[order_date_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="order_date_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_date]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_date_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[promised_date_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="promised_date_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[promised_date]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[promised_date_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[delivery_date_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="delivery_date_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[delivery_date]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[delivery_date_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[qty_ordered_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="qty_ordered_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[qty_ordered]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[qty_ordered_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[qty_delivered_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="qty_delivered_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[qty_delivered]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[qty_delivered_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[unit_price_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="unit_price_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[unit_price]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[unit_price_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[order_status_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="order_status_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_status]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[order_status_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[last_updated_date_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="last_updated_date_converted"
+                      externalMetadataColumnId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_updated_date]"
+                      lineageId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output].Columns[last_updated_date_converted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_id]"
+                      dataType="wstr"
+                      length="100"
+                      name="order_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[customer_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="customer_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="product_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_date]"
+                      dataType="wstr"
+                      length="100"
+                      name="order_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[promised_date]"
+                      dataType="wstr"
+                      length="100"
+                      name="promised_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[delivery_date]"
+                      dataType="wstr"
+                      length="100"
+                      name="delivery_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[qty_ordered]"
+                      dataType="wstr"
+                      length="100"
+                      name="qty_ordered" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[qty_delivered]"
+                      dataType="wstr"
+                      length="100"
+                      name="qty_delivered" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[unit_price]"
+                      dataType="wstr"
+                      length="100"
+                      name="unit_price" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[order_status]"
+                      dataType="wstr"
+                      length="100"
+                      name="order_status" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[last_updated_date]"
+                      dataType="wstr"
+                      length="100"
+                      name="last_updated_date" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load raw_sales_orders\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_sales_orders\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_sales_orders\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_sales_orders\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load raw_sales_orders.Paths[Data Conversion Output]"
+              endId="Package\Load raw_sales_orders\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Load raw_sales_orders\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load raw_sales_orders.Paths[Flat File Source Output]"
+              endId="Package\Load raw_sales_orders\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\Load raw_sales_orders\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate stg_raw_sales_orders"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{9C02330F-A2BC-4AA6-B3D0-68857D1B8D7A}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate stg_raw_sales_orders"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{BCA0B07A-B315-4CD7-9E41-FF3477AA7F5C}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.raw_sales_orders"
+          SQLTask:CodePage="65001" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{180B043C-2CF3-4E13-8C30-0654869F223D}"
+      DTS:From="Package\Truncate stg_raw_sales_orders"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load raw_sales_orders" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="187,42"
+          Id="Package\Load raw_sales_orders"
+          TopLeft="273.5,157" />
+        <NodeLayout
+          Size="250,42"
+          Id="Package\Truncate stg_raw_sales_orders"
+          TopLeft="249,39.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="370.5,81.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,75.5"
+              Start="0,0"
+              End="0,68">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load raw_sales_orders">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151,42"
+          Id="Package\Load raw_sales_orders\Flat File Source"
+          TopLeft="271.5,20.5" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Load raw_sales_orders\Data Conversion"
+          TopLeft="268.5,116.5" />
+        <EdgeLayout
+          Id="Package\Load raw_sales_orders.Paths[Flat File Source Output]"
+          TopLeft="346.75,62.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,54"
+              Start="0,0"
+              End="0,46.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,46.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Load raw_sales_orders\OLE DB Destination"
+          TopLeft="259,207" />
+        <EdgeLayout
+          Id="Package\Load raw_sales_orders.Paths[Data Conversion Output]"
+          TopLeft="345.5,158.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,48.5"
+              Start="0,0"
+              End="0,41">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,41" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load raw_sales_orders\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

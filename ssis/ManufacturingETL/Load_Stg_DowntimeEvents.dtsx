@@ -1,0 +1,1147 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/20/2026 10:41:11 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AMIRHOSEIN-LPC"
+  DTS:CreatorName="AMIRHOSEIN-LPC\Amirhosein-PC"
+  DTS:DTSID="{E8F278BD-12CE-4BAC-B358-B88401A1C6F0}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_Stg_DowntimeEvents"
+  DTS:PackageType="5"
+  DTS:VersionBuild="48"
+  DTS:VersionGUID="{31259D0B-A688-4A3D-8288-9D494D8D35E6}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ManufacturingBI]"
+      DTS:CreationName="OLEDB"
+      DTS:DTSID="{3A00C052-BACC-4356-9703-68FD743EB201}"
+      DTS:ObjectName="ManufacturingBI">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:ConnectRetryCount="1"
+          DTS:ConnectRetryInterval="5"
+          DTS:ConnectionString="Data Source=AMIRHOSEIN-LPC\SQLSERVER2022;Initial Catalog=ManufacturingBI;Provider=MSOLEDBSQL.1;Integrated Security=SSPI;Auto Translate=False;Application Name=SSIS-Package-{3A00C052-BACC-4356-9703-68FD743EB201}AMIRHOSEIN-LPC\SQLSERVER2022.ManufacturingBI;Trust Server Certificate=True;" />
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[raw_downtime_events_csv]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{BEC53EB0-42BC-4E7A-8FC3-215A2F21B16D}"
+      DTS:ObjectName="raw_downtime_events_csv">
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="E:\work\#Resume\manufacturing-bi\manufacturing-bi\data\raw\raw_downtime_events.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="event_id"
+              DTS:DTSID="{62979DA4-5B44-4C79-B5C0-AAD4B42FA4C1}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="prod_date"
+              DTS:DTSID="{191F5F5B-17B3-4D28-8708-456C893DF6DA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="shift_code"
+              DTS:DTSID="{C8E51404-F05D-4C4A-8AD4-A71A46FC059B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="machine_code"
+              DTS:DTSID="{3AD6FC32-319D-418C-982D-54F4F720C80B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="stop_start"
+              DTS:DTSID="{B12F0BCC-56EA-4B41-999A-39574DFC2242}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="stop_end"
+              DTS:DTSID="{9F223471-9DC3-44B3-9AE9-D010F771ECBA}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="duration_min"
+              DTS:DTSID="{1DB6C544-2063-4EA8-BCC8-4B2F7463998A}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="reason_code"
+              DTS:DTSID="{9C2BC47B-27A1-4CD3-BC4C-4194D52EAA9C}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="source_load_date"
+              DTS:DTSID="{6C411FA1-B29F-4A94-B5D5-CFA18BEFB313}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load raw_downtime_events"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{75C9B1C7-9D71-4436-8B0D-A75903181956}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load raw_downtime_events"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load raw_downtime_events\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[prod_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="prod_date"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[prod_date]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[machine_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="machine_code"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[machine_code]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[shift_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="shift_code"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[shift_code]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[source_load_date]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="100"
+                      cachedName="source_load_date"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[source_load_date]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[event_id]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="event_id"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[event_id]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[stop_start]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="stop_start"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[stop_start]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[stop_end]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="stop_end"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[stop_end]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[duration_min]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="duration_min"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[duration_min]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input].Columns[reason_code]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="reason_code"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[reason_code]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[prod_date_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[prod_date_converted]"
+                      name="prod_date_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[prod_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[machine_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[machine_code_converted]"
+                      name="machine_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[machine_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[shift_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[shift_code_converted]"
+                      name="shift_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[shift_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[source_load_date_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[source_load_date_converted]"
+                      name="source_load_date_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[source_load_date]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[event_id_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[event_id_converted]"
+                      name="event_id_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[event_id]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[stop_start_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[stop_start_converted]"
+                      name="stop_start_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[stop_start]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[stop_end_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[stop_end_converted]"
+                      name="stop_end_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[stop_end]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[duration_min_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[duration_min_converted]"
+                      name="duration_min_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[duration_min]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[reason_code_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[reason_code_converted]"
+                      name="reason_code_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[reason_code]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load raw_downtime_events\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load raw_downtime_events\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[raw_downtime_events_csv]"
+                  connectionManagerRefId="Package.ConnectionManagers[raw_downtime_events_csv]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[prod_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[prod_date]"
+                      length="100"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[prod_date]"
+                      name="prod_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[machine_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[machine_code]"
+                      length="100"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[machine_code]"
+                      name="machine_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[shift_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[shift_code]"
+                      length="100"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[shift_code]"
+                      name="shift_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[source_load_date]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[source_load_date]"
+                      length="100"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[source_load_date]"
+                      name="source_load_date"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[event_id]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[event_id]"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[event_id]"
+                      name="event_id"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[stop_start]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[stop_start]"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[stop_start]"
+                      name="stop_start"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[stop_end]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[stop_end]"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[stop_end]"
+                      name="stop_end"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[duration_min]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[duration_min]"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[duration_min]"
+                      name="duration_min"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[reason_code]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[reason_code]"
+                      length="50"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].Columns[reason_code]"
+                      name="reason_code"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[prod_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="prod_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[machine_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="machine_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[shift_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="shift_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[source_load_date]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="source_load_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[event_id]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="event_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[stop_start]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="stop_start" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[stop_end]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="stop_end" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[duration_min]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="duration_min" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[reason_code]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="reason_code" />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load raw_downtime_events\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[raw_downtime_events]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load raw_downtime_events\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="Package.ConnectionManagers[ManufacturingBI]"
+                  connectionManagerRefId="Package.ConnectionManagers[ManufacturingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[event_id_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="event_id_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[event_id]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[event_id_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[prod_date_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="prod_date_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[prod_date]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[prod_date_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[shift_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="shift_code_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[shift_code]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[shift_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[machine_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="machine_code_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[machine_code]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[machine_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[stop_start_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="stop_start_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stop_start]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[stop_start_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[stop_end_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="stop_end_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stop_end]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[stop_end_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[duration_min_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="duration_min_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[duration_min]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[duration_min_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[reason_code_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="50"
+                      cachedName="reason_code_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reason_code]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[reason_code_converted]" />
+                    <inputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[source_load_date_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="source_load_date_converted"
+                      externalMetadataColumnId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[source_load_date]"
+                      lineageId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output].Columns[source_load_date_converted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[event_id]"
+                      dataType="wstr"
+                      length="100"
+                      name="event_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[prod_date]"
+                      dataType="wstr"
+                      length="100"
+                      name="prod_date" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[shift_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="shift_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[machine_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="machine_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stop_start]"
+                      dataType="wstr"
+                      length="100"
+                      name="stop_start" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[stop_end]"
+                      dataType="wstr"
+                      length="100"
+                      name="stop_end" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[duration_min]"
+                      dataType="wstr"
+                      length="100"
+                      name="duration_min" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[reason_code]"
+                      dataType="wstr"
+                      length="100"
+                      name="reason_code" />
+                    <externalMetadataColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[source_load_date]"
+                      dataType="wstr"
+                      length="100"
+                      name="source_load_date" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load raw_downtime_events\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_downtime_events\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load raw_downtime_events\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load raw_downtime_events\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load raw_downtime_events.Paths[Data Conversion Output]"
+              endId="Package\Load raw_downtime_events\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Load raw_downtime_events\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load raw_downtime_events.Paths[Flat File Source Output]"
+              endId="Package\Load raw_downtime_events\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\Load raw_downtime_events\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate stg_raw_downtime_events"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{ED0620E1-1A6E-439A-A828-65E22D29B765}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate stg_raw_downtime_events"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3A00C052-BACC-4356-9703-68FD743EB201}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.raw_downtime_events"
+          SQLTask:CodePage="65001" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{072140AF-A3F7-4650-B7C2-6570385DCC01}"
+      DTS:From="Package\Truncate stg_raw_downtime_events"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load raw_downtime_events" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="211,42"
+          Id="Package\Load raw_downtime_events"
+          TopLeft="273.5,157" />
+        <NodeLayout
+          Size="250,42"
+          Id="Package\Truncate stg_raw_downtime_events"
+          TopLeft="249,39.5" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="376.5,81.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,75.5"
+              Start="0,0"
+              End="0,68">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,68" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load raw_downtime_events">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151,42"
+          Id="Package\Load raw_downtime_events\Flat File Source"
+          TopLeft="271.5,20.5" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Load raw_downtime_events\OLE DB Destination"
+          TopLeft="261,169.5" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Load raw_downtime_events\Data Conversion"
+          TopLeft="269,97.5" />
+        <EdgeLayout
+          Id="Package\Load raw_downtime_events.Paths[Flat File Source Output]"
+          TopLeft="347,62.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,35"
+              Start="0,0"
+              End="0,27.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,27.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load raw_downtime_events.Paths[Data Conversion Output]"
+          TopLeft="346.75,139.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,30"
+              Start="0,0"
+              End="0,22.5">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,22.5" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load raw_downtime_events\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>

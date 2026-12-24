@@ -11,8 +11,8 @@
   DTS:LocaleID="1033"
   DTS:ObjectName="Load_Stg_Production"
   DTS:PackageType="5"
-  DTS:VersionBuild="31"
-  DTS:VersionGUID="{1E0AC24A-97E9-4FC4-9E64-EF33B4CEA19D}">
+  DTS:VersionBuild="33"
+  DTS:VersionGUID="{B50E7FC7-0CDC-4DB5-8750-767BB8F98DA7}">
   <DTS:Property
     DTS:Name="PackageFormatVersion">8</DTS:Property>
   <DTS:ConnectionManagers>
@@ -33,6 +33,8 @@
       DTS:CreationName="FLATFILE"
       DTS:DTSID="{E3140A3C-29D1-4707-A7BE-E55B51E7F6CB}"
       DTS:ObjectName="raw_production_csv">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::DataDir] + "raw\\raw_production.csv"</DTS:PropertyExpression>
       <DTS:ObjectData>
         <DTS:ConnectionManager
           DTS:Format="Delimited"
