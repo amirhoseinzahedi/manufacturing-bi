@@ -33,6 +33,7 @@ Each execution of a fact load procedure needs its own `etl_batch_id`. Running th
 
 Actions: **DROPPED** (duplicate removed), **CORRECTED** (value fixed, row loaded), **REJECTED** (row quarantined, not loaded), **MAPPED_TO_UNKNOWN** (row loaded with key `-1`), **INFO** (counted only).
 *Expected* counts are for the generator with seed 42 and are the numbers the finished ETL must produce.
+Load order: dimensions, `fact_production`, `fact_downtime`, `fact_defect`. The product of a defect comes from `fact_production`, so it must be loaded first.
 
 ### 3.1 `raw_production` (22,070 source rows)
 
@@ -56,9 +57,10 @@ Loaded: **21,916** rows (22,070 - 110 duplicates - 44 rejected).
 |---|---|---|---|---|---|
 | D01 | DUPLICATE_ROW | Same `event_id` more than once | Keep the first copy | DROPPED | 290 |
 | D02 | STD_MACHINE_CODE | `machine_code` is not `Mnn` | Same as P02 | CORRECTED | 1,161 |
-| D03 | INVALID_DURATION | `duration <= 0` or `stop_end < stop_start` | Quarantine the row (defensive rule, none in this data) | REJECTED | 0 |
+| D03 | INVALID_DURATION | Duration is missing or `<= 0`, a stop time is missing, or `stop_end < stop_start` | Quarantine the row (defensive rule, none in this data) | REJECTED | 0 |
 | D04 | MISSING_REASON | `reason_code` empty | Load with `stop_reason_key = -1` | MAPPED_TO_UNKNOWN | 464 |
 | D05 | LATE_ARRIVING | Load date more than 1 day after the day | Same as P08 | INFO | 580 |
+| D06 | UNPARSABLE_KEY_OR_DATE | `event_id`, `prod_date` or `source_load_date` is not valid, or `prod_date` is not in `dim_date` | Quarantine the row. Checked first. | REJECTED | 0 |
 
 Loaded: **58,030** rows.
 
@@ -68,9 +70,10 @@ Loaded: **58,030** rows.
 |---|---|---|---|---|---|
 | Q01 | DUPLICATE_ROW | Same `defect_id` more than once | Keep the first copy | DROPPED | 368 |
 | Q02 | STD_MACHINE_CODE | `machine_code` is not `Mnn` | Same as P02 | CORRECTED | 2,451 |
-| Q03 | PRODUCT_NOT_FOUND | No loaded production row for the same day, machine and shift | Load with `product_key = -1`. These are defects of the 44 rejected production rows. | MAPPED_TO_UNKNOWN | 467 |
+| Q03 | PRODUCT_NOT_FOUND | No loaded production row for the same day, machine and shift | Load with `product_key = -1`. These are defects of the 44 rejected production rows. | MAPPED_TO_UNKNOWN | 238 |
 | Q04 | LATE_ARRIVING | Load date more than 1 day after the day | Same as P08 | INFO | 1,225 |
-| Q05 | INVALID_QTY | `defect_qty < 0` | Quarantine the row (defensive rule, none in this data) | REJECTED | 0 |
+| Q05 | INVALID_QTY | `defect_qty` is missing or `< 0` | Quarantine the row (defensive rule, none in this data) | REJECTED | 0 |
+| Q06 | UNPARSABLE_KEY_OR_DATE | `defect_id`, `prod_date` or `source_load_date` is not valid, or `prod_date` is not in `dim_date` | Quarantine the row. Checked first. | REJECTED | 0 |
 
 Loaded: **122,550** rows. The product of a defect is looked up from `fact_production` because the defect file has no product column.
 
