@@ -27,6 +27,8 @@ Dimensions first, then facts in this order (a defect needs its production row to
 
 Inside every file the rules run in the order of their codes (duplicates first, rejects before "map to Unknown"), and every rule counts only the rows still in the flow when it runs.
 
+Each execution of a fact load procedure needs its own `etl_batch_id`. Running the same procedure twice with the same batch is refused (error 50003); a rerun with a new batch loads nothing new, because rows already in the fact table are dropped as duplicates (P01).
+
 ## 3. Rule catalog
 
 Actions: **DROPPED** (duplicate removed), **CORRECTED** (value fixed, row loaded), **REJECTED** (row quarantined, not loaded), **MAPPED_TO_UNKNOWN** (row loaded with key `-1`), **INFO** (counted only).
@@ -39,11 +41,12 @@ Actions: **DROPPED** (duplicate removed), **CORRECTED** (value fixed, row loaded
 | P01 | DUPLICATE_ROW | Same `record_id` appears more than once | Keep the first copy | DROPPED | 110 |
 | P02 | STD_MACHINE_CODE | `machine_code` is not `Mnn` | Trim, upper-case, remove `-`, zero-pad (`M-07`, `m07`, `M7`, ` M07 ` become `M07`) | CORRECTED | 439 |
 | P03 | STD_SHIFT_CODE | `shift_code` is not `S1`, `S2`, `S3` | Trim, upper-case, remove spaces (` s1`, `s2 `, `S 3`) | CORRECTED | 66 |
-| P04 | INVALID_COUNTS | Any count is negative, or `good + scrap <> total` | Quarantine the row (the true count is unknown) | REJECTED | 22 |
-| P05 | RUN_EXCEEDS_PLANNED | `planned <= 0`, `run < 0` or `run > planned` | Quarantine the row | REJECTED | 22 |
+| P04 | INVALID_COUNTS | Any count is missing, not a number or negative, or `good + scrap <> total` | Quarantine the row (the true count is unknown) | REJECTED | 22 |
+| P05 | RUN_EXCEEDS_PLANNED | A minutes value is missing or not a number, `planned <= 0`, `run < 0` or `run > planned` | Quarantine the row | REJECTED | 22 |
 | P06 | MISSING_PRODUCT | `product_code` empty | Load with `product_key = -1` (two products per line, so it cannot be inferred) | MAPPED_TO_UNKNOWN | 66 |
-| P07 | ZERO_CYCLE_TIME | `ideal_cycle_sec = 0` | Replace with the product's master cycle time. If the product is unknown, set NULL. | CORRECTED | 11 (11 replaced, 0 NULL) |
+| P07 | ZERO_CYCLE_TIME | `ideal_cycle_sec <= 0` | Replace with the product's master cycle time. If the product is unknown, set NULL. | CORRECTED | 11 (11 replaced, 0 NULL) |
 | P08 | LATE_ARRIVING | Load date is more than 1 day after the production day | Load normally under the production date, never under the load date | INFO | 220 |
+| P09 | UNPARSABLE_KEY_OR_DATE | `record_id`, `prod_date` or `source_load_date` is not valid, or `prod_date` is not in `dim_date` | Quarantine the row. Checked first, before any other rule. | REJECTED | 0 |
 
 Loaded: **21,916** rows (22,070 - 110 duplicates - 44 rejected).
 
