@@ -81,9 +81,13 @@ Loaded: **122,550** rows. The product of a defect is looked up from `fact_produc
 
 | Code | Rule | Condition | Treatment | Action | Expected |
 |---|---|---|---|---|---|
-| S01 | DUPLICATE_ROW | Same `order_id` more than once | Keep the first copy | DROPPED | 21 |
+| S01 | DUPLICATE_ROW | Same `order_id` more than once in the data being loaded | Keep the latest version (highest `last_updated_date`) | DROPPED | 21 |
 | S02 | MISSING_CUSTOMER | `customer_code` empty | Load with `customer_key = -1` | MAPPED_TO_UNKNOWN | 14 |
 | S03 | NEGATIVE_QTY_DELIVERED | `qty_delivered < 0` | Quarantine the row | REJECTED | 7 |
+| S04 | INVALID_ORDER_ROW | `order_id` missing, a date invalid or not in `dim_date`, unknown status, or quantity or price missing or invalid | Quarantine the row. Checked first. | REJECTED | 0 |
+| S05 | ORDER_UPDATED | Order already in `fact_sales` and a business value changed | Update the existing row (MERGE) | INFO | 0 |
+
+`fact_sales` is loaded with MERGE because it is an accumulating snapshot. The incremental column is `last_updated_date`, stored in `source_load_date`. An order already in the fact table is not a duplicate: it is updated only if a business value changed. For this file, `loaded_rows` in `etl.reconciliation` counts the rows that went into the MERGE (inserted, updated and unchanged).
 
 Loaded: **7,097** rows.
 
