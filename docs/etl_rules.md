@@ -149,3 +149,13 @@ The Power BI reconciliation page shows this table and compares the loaded counts
 - **Keep production rows with an unknown product.** The machine really ran. Dropping the row would understate output and OEE for that line.
 - **Correct the zero cycle time from master data.** The cycle time is a property of the product, and the master value is reliable, so this is a certain fix, not a guess.
 - **Standardize codes instead of rejecting.** `M-07` is unambiguously `M07`. Rejecting it would delete valid production for no reason.
+
+## 9. Running the ETL
+
+`etl.usp_run_etl @mode = 'Full' | 'Incremental'` is the single entry point. It creates a batch, runs the dimension load and the four fact loads in one transaction, and records the result.
+
+- **Full**: reads all staging rows.
+- **Incremental**: reads rows after the watermark of the last successful batch, minus one day of safety overlap. Rows read again are harmless: the duplicate rules (P01, D01, Q01) drop them and the `fact_sales` MERGE finds no change.
+- **Watermark**: the lowest of the highest load dates of the four sources, so a source that is behind is never skipped.
+- **Failure**: the whole batch is rolled back, the batch is marked `Failed` with the error text in `notes`, and the error is raised again. The next run starts from the last successful batch.
+- **Monitoring**: `etl.vw_batch_summary` shows every batch with the reconciliation of each source file.
