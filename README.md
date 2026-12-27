@@ -30,6 +30,8 @@ Kimball star schema: 4 fact tables (production, downtime, defects, sales) and 8 
 
 Details, grain of every table and design decisions: [docs/data_model.md](docs/data_model.md).
 
+Every column, every KPI definition and the source-to-warehouse mapping: [docs/data_dictionary.md](docs/data_dictionary.md).
+
 ## Data
 
 | Part | Source | Why |
@@ -65,7 +67,7 @@ Result of a full load of the generated data:
 
 | Folder | Content |
 |---|---|
-| `docs/` | requirements, data model, ETL rules, public data description |
+| `docs/` | requirements, data model, data dictionary, ETL rules, public data description |
 | `sql/` | database, schema, dimensions, facts, staging, ETL control tables and load procedures (run in numeric order) |
 | `sql/tests/` | manual test scripts with the expected result written next to every check |
 | `scripts/` | helper scripts (date dimension generator, public dataset download) |
