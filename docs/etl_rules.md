@@ -91,7 +91,17 @@ Loaded: **122,550** rows. The product of a defect is looked up from `fact_produc
 
 Loaded: **7,097** rows.
 
-### 3.5 All files
+### 3.5 `raw_ai4i` (10,000 source rows, public dataset)
+
+| Code | Rule | Condition | Treatment | Action | Expected |
+|---|---|---|---|---|---|
+| A01 | DUPLICATE_ROW | Same `UDI` more than once | Keep the first copy | DROPPED | 0 |
+| A02 | INVALID_VALUE | `UDI` or a measurement is missing or not a number, type is not L, M or H, or a failure flag is not 0 or 1 | Quarantine the row. Checked first. | REJECTED | 0 |
+| A03 | LABEL_MODE_MISMATCH | `Machine failure` disagrees with the five failure-mode flags | Load the row unchanged and count it. It is a real row of the source. | INFO | 27 |
+
+Loaded: **10,000** rows. The file is static, so there is no watermark: each run reads all of staging and rows already loaded are dropped as duplicates (A01).
+
+### 3.6 All files
 
 | Code | Rule | Condition | Treatment | Action | Expected |
 |---|---|---|---|---|---|

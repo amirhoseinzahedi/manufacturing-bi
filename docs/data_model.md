@@ -219,7 +219,7 @@ The AI4I 2020 Predictive Maintenance dataset is **not** merged into the plant ta
 
 | Table | Grain | Columns |
 |---|---|---|
-| `fact_machine_reading` | One reading (one row of the source file) | `reading_key`, `source_udi`, `product_type_key`, `air_temperature_k`, `process_temperature_k`, `rotational_speed_rpm`, `torque_nm`, `tool_wear_min`, `machine_failure`, `twf`, `hdf`, `pwf`, `osf`, `rnf` |
+| `fact_machine_reading` | One reading (one row of the source file) | `reading_key`, `source_udi`, `product_id`, `product_type_key`, `air_temperature_k`, `process_temperature_k`, `rotational_speed_rpm`, `torque_nm`, `tool_wear_min`, `machine_failure`, `twf`, `hdf`, `pwf`, `osf`, `rnf`, `failure_mode_count` (computed), `etl_batch_id` |
 | `dim_product_type` | One quality variant | `product_type_key`, `type_code` (L, M, H), `type_name` |
 
 Note: the UCI documentation describes this dataset as synthetic data modelled on real predictive-maintenance data. The README states this honestly.

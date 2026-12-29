@@ -28,6 +28,7 @@ How this document relates to the others: [data_model.md](data_model.md) explains
 | dwh | `fact_downtime` | Stop events with reason and duration | One stop |
 | dwh | `fact_defect` | Defective units by type | Defect type, machine, shift, day |
 | dwh | `fact_sales` | Orders, quantities, amounts, delivery timeliness | One order |
+| dwh | `dim_product_type`, `fact_machine_reading` | Public dataset AI4I 2020: sensor readings and failure labels. Separate from the plant tables. | One reading |
 | etl | `etl_batch`, `dq_rule`, `dq_log`, `dq_rejected_rows`, `reconciliation` | Control of the ETL and data-quality evidence | Run, rule, rejected row |
 | stg | `raw_*`, `ref_*` | Exact text copy of the source files | One file row |
 
@@ -268,7 +269,43 @@ Customer orders (accumulating snapshot). **Grain:** one order. **Rows after a fu
 | `etl_batch_id` | int | no | FK etl_batch | ETL run that loaded (or last updated) this row. Lineage back to `etl.etl_batch`. |
 | `source_load_date` | date | no |  | Date the source system delivered the row. Used for the incremental load. For `fact_sales` it is the order's `last_updated_date`. |
 
-## 5. ETL control tables (`etl` schema)
+## 5. Public dataset branch (`dwh` schema, not related to the plant tables)
+
+### `dwh.dim_product_type`
+
+Quality variants of the public dataset. **Grain:** quality variant. **Rows after a full load of the sample data:** 4.
+
+| Column | Type | Null | Key | Description |
+|---|---|---|---|---|
+| `product_type_key` | int | no | PK | Surrogate key. `-1` = Unknown. |
+| `type_code` | varchar(10) | no |  | Quality variant of the product in the public dataset: `L` low, `M` medium, `H` high. |
+| `type_name` | nvarchar(50) | no |  | Name of the variant. |
+
+### `dwh.fact_machine_reading`
+
+Sensor readings and failure labels of the public AI4I 2020 dataset. **Grain:** one reading (one row of the file). **Rows after a full load of the sample data:** 10,000.
+
+| Column | Type | Null | Key | Description |
+|---|---|---|---|---|
+| `reading_key` | bigint | no | PK | Surrogate key. |
+| `source_udi` | int | no |  | `UDI` of the file (1 to 10,000). Unique (rule A01). |
+| `product_id` | varchar(20) | no |  | `Product ID` of the file, for example `M14860`. Its first letter equals the type. |
+| `product_type_key` | int | no | FK dim_product_type | Quality variant of the product. |
+| `air_temperature_k` | decimal(6,1) | no |  | Air temperature in kelvin. |
+| `process_temperature_k` | decimal(6,1) | no |  | Process temperature in kelvin. |
+| `rotational_speed_rpm` | int | no |  | Rotational speed in revolutions per minute. |
+| `torque_nm` | decimal(6,1) | no |  | Torque in newton metres. |
+| `tool_wear_min` | int | no |  | Minutes of tool use. |
+| `machine_failure` | bit | no |  | The label of the dataset: 1 if the machine failed in this reading. See rule A03: in some rows it disagrees with the failure modes. |
+| `twf` | bit | no |  | Tool wear failure flag. |
+| `hdf` | bit | no |  | Heat dissipation failure flag. |
+| `pwf` | bit | no |  | Power failure flag. |
+| `osf` | bit | no |  | Overstrain failure flag. |
+| `rnf` | bit | no |  | Random failure flag. |
+| `failure_mode_count` | computed | n/a |  | Computed: number of the five failure-mode flags that are 1. |
+| `etl_batch_id` | int | no | FK etl_batch | ETL run that loaded (or last updated) this row. Lineage back to `etl.etl_batch`. |
+
+## 6. ETL control tables (`etl` schema)
 
 ### `etl.etl_batch`
 
@@ -286,7 +323,7 @@ One row per ETL run. **Grain:** ETL run. **Rows:** one set per ETL run.
 
 ### `etl.dq_rule`
 
-Catalog of data-quality rules. **Grain:** rule. **Rows after a full load of the sample data:** 27.
+Catalog of data-quality rules. **Grain:** rule. **Rows after a full load of the sample data:** 30.
 
 | Column | Type | Null | Key | Description |
 |---|---|---|---|---|
@@ -337,7 +374,7 @@ Row balance per source file and batch. **Grain:** batch and source file. **Rows:
 | `loaded_rows` | int | no |  | Rows that reached the warehouse. For `raw_sales_orders` this counts the rows that went into the MERGE (inserted, updated and unchanged). |
 | `difference` | computed | n/a |  | Computed: `source_rows - duplicates_dropped - rejected_rows - loaded_rows`. Must be 0, otherwise the ETL fails. |
 
-## 6. Staging and source files (`stg` schema)
+## 7. Staging and source files (`stg` schema)
 
 Staging tables are exact copies of the source files. **Every column is `VARCHAR(100)` and nullable**, nothing is typed or cleaned there. An SSIS package truncates and reloads each table on every run. The column names are the column names of the file.
 
@@ -358,11 +395,15 @@ Staging tables are exact copies of the source files. **Every column is `VARCHAR(
 | `ref_stop_reasons.csv` | `stg.ref_stop_reasons` | `dim_stop_reason` |
 | `ref_defect_types.csv` | `stg.ref_defect_types` | `dim_defect_type` |
 
+| Public dataset file (`data/real`) | Staging table | Loads into | Key column |
+|---|---|---|---|
+| `ai4i2020.csv` (header row skipped, columns by position) | `stg.raw_ai4i` | `fact_machine_reading` | `UDI` |
+
 `dim_date` is not loaded from a file. It is generated by `scripts/generate_dim_date.py` and loaded once by `sql/03_load_dim_date.sql`.
 
 The cleaning and rejection rules that move a staging row to the warehouse are in [etl_rules.md](etl_rules.md). Rule codes start with `P` (production), `D` (downtime), `Q` (quality), `S` (sales) and `G` (all files).
 
-## 7. KPI definitions
+## 8. KPI definitions
 
 These are the business definitions. They are implemented once, as measures in the semantic model (milestone v0.5), so that every report shows the same number. Each KPI is built from additive columns, so it is correct at any level: line, machine, shift, month or total.
 
@@ -382,16 +423,18 @@ These are the business definitions. They are implemented once, as measures in th
 | Average days late | Average of `days_late` over delivered orders | `fact_sales` |
 | Fill rate | `SUM(qty_delivered) / SUM(qty_ordered)` over orders that are not `Cancelled` | `fact_sales` |
 | Sales amount | `SUM(order_amount)`; delivered amount `SUM(delivered_amount)` | `fact_sales` |
+| Failure rate (public dataset) | `SUM(machine_failure) / COUNT(*)`. About 3.4% of readings, so accuracy alone is a misleading metric for a failure model. | `fact_machine_reading` |
 
 Notes:
 
 - The shift view and the event view of downtime come from two different source files, so their totals can differ slightly. Reports use the event view to explain *why* the machine stopped and the shift view for OEE.
+- In the public dataset the label `machine_failure` and the five failure-mode flags disagree in some rows (rule A03, 27 rows: 9 failures without a mode and 18 rows with a mode but no failure). The rows are loaded as they are in the source. Analyses must choose one definition of "failure" and say which.
 - Rows loaded with the Unknown member (`-1`) stay in the totals. For example, a production row without a product counts in OEE, and appears as "Unknown" when the report is split by product.
 - The exact formulas (including how an empty denominator is handled) are fixed when the measures are written in v0.5, and this table is updated if anything changes.
 
-## 8. Keeping this document correct
+## 9. Keeping this document correct
 
-The column tables are generated from `sql/01_create_dimensions.sql`, `sql/02_create_facts.sql` and `sql/07_create_etl_control.sql` by `scripts/build_data_dictionary.py`. When a column is added or changed, run the script and commit the result together with the SQL change:
+The column tables are generated from `sql/01_create_dimensions.sql`, `sql/02_create_facts.sql` and `sql/07_create_etl_control.sql` and `sql/13_create_ai4i_objects.sql` by `scripts/build_data_dictionary.py`. When a column is added or changed, run the script and commit the result together with the SQL change:
 
 ```bash
 python scripts/build_data_dictionary.py
