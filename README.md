@@ -43,7 +43,7 @@ All plant data is fictional and unrelated to any real company. The public datase
 
 ## ETL
 
-Staging is loaded by SSIS packages (`ssis/ManufacturingETL`). `Master_ETL.dtsx` runs the staging packages and then one stored procedure, `etl.usp_run_etl`, which cleans the data and loads the warehouse in a single transaction: dimensions first, then the four fact tables.
+Staging is loaded by SSIS packages (`ssis/ManufacturingETL`). `Master_ETL.dtsx` runs the staging packages and then one stored procedure, `etl.usp_run_etl`, which cleans the data and loads the warehouse in a single transaction: dimensions first, then the four plant fact tables and the public dataset.
 
 Design points:
 
@@ -62,6 +62,7 @@ Result of a full load of the generated data:
 | downtime events | 58,320 | 290 | 0 | 58,030 |
 | quality defects | 122,918 | 368 | 0 | 122,550 |
 | sales orders | 7,125 | 21 | 7 | 7,097 |
+| public dataset (AI4I) | 10,000 | 0 | 0 | 10,000 |
 
 ## Repository layout
 
@@ -81,15 +82,16 @@ Result of a full load of the generated data:
 
 Requirements: SQL Server 2022 Developer, SQL Server Management Studio, Visual Studio with the SQL Server Integration Services extension, Python 3.10 or newer.
 
-1. Generate the data and check it:
+1. Generate the plant data, download the public dataset, and check the plant data:
    ```bash
    python -m venv .venv
    pip install -r requirements.txt
    python data_generator/generate_plant_data.py --out data
    python data_generator/validate_generated_data.py --data data
+   python scripts/download_ai4i.py
    ```
 2. In SSMS, run the scripts in `sql/` in this order:
-   `00_create_database.sql`, `01_create_dimensions.sql`, `02_create_facts.sql`, `03_load_dim_date.sql`, `04_create_staging.sql`, `07_create_etl_control.sql`, `08_create_dimension_procs.sql`, `09_create_fact_production_proc.sql`, `10_create_fact_downtime_defect_procs.sql`, `11_create_fact_sales_proc.sql`, `12_create_master_proc.sql`.
+   `00_create_database.sql`, `01_create_dimensions.sql`, `02_create_facts.sql`, `03_load_dim_date.sql`, `04_create_staging.sql`, `07_create_etl_control.sql`, `08_create_dimension_procs.sql`, `09_create_fact_production_proc.sql`, `10_create_fact_downtime_defect_procs.sql`, `11_create_fact_sales_proc.sql`, `12_create_master_proc.sql`, `13_create_ai4i_objects.sql`, `14_create_ai4i_proc.sql`.
    (`05_load_staging_manual.sql` and `06_profile_raw_production.sql` are optional helpers for exploring the raw files without SSIS.)
 3. Open `ssis/ManufacturingETL` in Visual Studio, set the project parameter `DataDir` to the absolute path of the repository's `data` folder (with a trailing backslash), and run `Master_ETL.dtsx`.
 4. Check the result:

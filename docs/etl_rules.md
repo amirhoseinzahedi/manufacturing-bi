@@ -162,10 +162,11 @@ The Power BI reconciliation page shows this table and compares the loaded counts
 
 ## 9. Running the ETL
 
-`etl.usp_run_etl @mode = 'Full' | 'Incremental'` is the single entry point. It creates a batch, runs the dimension load and the four fact loads in one transaction, and records the result.
+`etl.usp_run_etl @mode = 'Full' | 'Incremental'` is the single entry point. It creates a batch, runs the dimension load, the four plant fact loads and the public dataset load in one transaction, and records the result.
 
 - **Full**: reads all staging rows.
 - **Incremental**: reads rows after the watermark of the last successful batch, minus one day of safety overlap. Rows read again are harmless: the duplicate rules (P01, D01, Q01) drop them and the `fact_sales` MERGE finds no change.
 - **Watermark**: the lowest of the highest load dates of the four sources, so a source that is behind is never skipped.
+- **Public dataset**: `ai4i2020.csv` is a static file. It has no load date and takes no part in the watermark. It is read completely on every run, and rows already loaded are dropped as duplicates (A01).
 - **Failure**: the whole batch is rolled back, the batch is marked `Failed` with the error text in `notes`, and the error is raised again. The next run starts from the last successful batch.
 - **Monitoring**: `etl.vw_batch_summary` shows every batch with the reconciliation of each source file.

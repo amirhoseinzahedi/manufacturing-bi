@@ -2,9 +2,9 @@
   tests/test_run_etl.sql
   Manual tests for etl.usp_run_etl. Run the blocks one at a time, in order, and compare each result
   with the expected value in the comment.
-  Prerequisites: ALL staging tables loaded (reference files + production, downtime, defects, sales),
-  files 08 to 12 executed.
-  Block 0 EMPTIES the four fact tables (the dimensions stay): it is a test, run it only on this database.
+  Prerequisites: ALL staging tables loaded (reference files, production, downtime, defects, sales and
+  stg.raw_ai4i), files 08 to 14 executed.
+  Block 0 EMPTIES the five fact tables (the dimensions stay): it is a test, run it only on this database.
 */
 USE ManufacturingBI;
 GO
@@ -14,12 +14,14 @@ DELETE FROM dwh.fact_sales;
 DELETE FROM dwh.fact_defect;
 DELETE FROM dwh.fact_downtime;
 DELETE FROM dwh.fact_production;
+DELETE FROM dwh.fact_machine_reading;
 GO
 
 /* TEST 1: full load ------------------------------------------------------------------------------ */
 DECLARE @b INT;
 EXEC etl.usp_run_etl @mode = 'Full', @etl_batch_id = @b OUTPUT;
--- result set, 4 rows, status Succeeded, watermark 2026-11-30, difference 0 everywhere:
+-- result set, 5 rows, status Succeeded, watermark 2026-11-30, difference 0 everywhere:
+--   raw_ai4i             10000  0     0    10000
 --   raw_downtime_events  58320  290   0    58030
 --   raw_production       22070  110   44   21916
 --   raw_quality_defects  122918 368   0    122550
@@ -29,7 +31,8 @@ SELECT status, watermark_date, finished_at FROM etl.etl_batch WHERE etl_batch_id
 SELECT (SELECT COUNT(*) FROM dwh.fact_production) AS fact_production,   -- 21916
        (SELECT COUNT(*) FROM dwh.fact_downtime)   AS fact_downtime,     -- 58030
        (SELECT COUNT(*) FROM dwh.fact_defect)     AS fact_defect,       -- 122550
-       (SELECT COUNT(*) FROM dwh.fact_sales)      AS fact_sales;        -- 7097
+       (SELECT COUNT(*) FROM dwh.fact_sales)      AS fact_sales,        -- 7097
+       (SELECT COUNT(*) FROM dwh.fact_machine_reading) AS fact_machine_reading;   -- 10000
 
 -- G01 accumulated over the four loads
 SELECT row_count AS g01 FROM etl.dq_log WHERE etl_batch_id = @b AND rule_code = 'G01';   -- 0
@@ -40,6 +43,7 @@ DECLARE @b INT;
 EXEC etl.usp_run_etl @mode = 'Incremental', @etl_batch_id = @b OUTPUT;
 -- Succeeded; difference 0 everywhere; loaded_rows: production 0, downtime 0, defects 0, sales 13
 -- (source_rows: production 75, downtime 207, defects 435, sales 13)
+-- AI4I is read completely on every run: source_rows 10000, duplicates_dropped 10000, loaded_rows 0
 
 SELECT row_count AS updated_orders FROM etl.dq_log WHERE etl_batch_id = @b AND rule_code = 'S05';   -- 0
 SELECT (SELECT COUNT(*) FROM dwh.fact_production) AS fact_production,   -- 21916 (unchanged)

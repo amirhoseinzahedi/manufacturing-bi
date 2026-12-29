@@ -8,12 +8,17 @@
     2. works out the starting point: Full = everything, Incremental = after the watermark of the
        last successful batch, minus 1 day of safety overlap
     3. in ONE transaction: dimensions -> fact_production -> fact_downtime -> fact_defect -> fact_sales
+                           -> fact_machine_reading (public dataset AI4I)
     4. success: status Succeeded, finished_at, watermark_date
        failure: everything of the batch is rolled back, status Failed, the error text goes to notes,
                 and the error is raised again
 
   Prerequisite: the staging tables are loaded (SSIS staging packages). This procedure only
   transforms and loads from staging.
+
+  The public dataset (AI4I) is a static file: it has no load date, takes no part in the watermark,
+  and is read completely on every run (rows already loaded are dropped as duplicates).
+  Run 13_create_ai4i_objects.sql and 14_create_ai4i_proc.sql before running this procedure.
 
   Watermark = the LOWEST of the highest load dates of the four sources, so a source that is behind
   is never skipped. Sources that are ahead are read again; the duplicate rules and the MERGE make
@@ -66,6 +71,7 @@ BEGIN
             EXEC etl.usp_load_fact_downtime   @etl_batch_id = @etl_batch_id, @load_after = @load_after, @max_load_date = @max_d OUTPUT;
             EXEC etl.usp_load_fact_defect     @etl_batch_id = @etl_batch_id, @load_after = @load_after, @max_load_date = @max_q OUTPUT;
             EXEC etl.usp_load_fact_sales      @etl_batch_id = @etl_batch_id, @load_after = @load_after, @max_load_date = @max_s OUTPUT;
+            EXEC etl.usp_load_fact_machine_reading @etl_batch_id = @etl_batch_id;
 
         COMMIT TRANSACTION;
 

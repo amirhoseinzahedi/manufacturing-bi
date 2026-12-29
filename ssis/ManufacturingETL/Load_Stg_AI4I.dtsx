@@ -1,0 +1,1521 @@
+﻿<?xml version="1.0"?>
+<DTS:Executable xmlns:DTS="www.microsoft.com/SqlServer/Dts"
+  DTS:refId="Package"
+  DTS:CreationDate="12/29/2026 11:36:13 AM"
+  DTS:CreationName="Microsoft.Package"
+  DTS:CreatorComputerName="AMIRHOSEIN-LPC"
+  DTS:CreatorName="AMIRHOSEIN-LPC\Amirhosein-PC"
+  DTS:DTSID="{748B0588-5842-4837-A918-FA697635C0BE}"
+  DTS:ExecutableType="Microsoft.Package"
+  DTS:LastModifiedProductVersion="17.0.1010.2"
+  DTS:LocaleID="1033"
+  DTS:ObjectName="Load_Stg_AI4I"
+  DTS:PackageType="5"
+  DTS:VersionBuild="4"
+  DTS:VersionGUID="{D517552B-787F-48D5-AB26-D177EC50C022}">
+  <DTS:Property
+    DTS:Name="PackageFormatVersion">8</DTS:Property>
+  <DTS:ConnectionManagers>
+    <DTS:ConnectionManager
+      DTS:refId="Package.ConnectionManagers[ai4i2020_csv]"
+      DTS:CreationName="FLATFILE"
+      DTS:DTSID="{C14E8252-CC19-41A5-8B0E-8D27A6BBADE5}"
+      DTS:ObjectName="ai4i2020_csv">
+      <DTS:PropertyExpression
+        DTS:Name="ConnectionString">@[$Project::DataDir] + "real\\ai4i2020.csv"</DTS:PropertyExpression>
+      <DTS:ObjectData>
+        <DTS:ConnectionManager
+          DTS:Format="Delimited"
+          DTS:LocaleID="1033"
+          DTS:HeaderRowDelimiter="_x000D__x000A_"
+          DTS:ColumnNamesInFirstDataRow="True"
+          DTS:RowDelimiter=""
+          DTS:TextQualifier="_x003C_none_x003E_"
+          DTS:CodePage="65001"
+          DTS:ConnectionString="E:\work\#Resume\manufacturing-bi\manufacturing-bi\data\real\ai4i2020.csv">
+          <DTS:FlatFileColumns>
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="UDI"
+              DTS:DTSID="{85C42464-D557-41A7-BF68-4943388A3973}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Product ID"
+              DTS:DTSID="{CC14BE15-346F-46EF-908D-68337C744D51}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Type"
+              DTS:DTSID="{ACDEFD37-05F3-4767-9650-97D0AE41CD57}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Air temperature  K "
+              DTS:DTSID="{26D58A9F-7108-486F-A215-3845BD7AFB8E}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Process temperature  K "
+              DTS:DTSID="{1C14DE52-D537-43B1-A47F-613CDA938651}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Rotational speed  rpm "
+              DTS:DTSID="{748E8E80-F864-4499-8A0F-5C2C13AFB091}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Torque  Nm "
+              DTS:DTSID="{4B8B5FF0-1292-4CFE-A507-49377E47AD8B}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Tool wear  min "
+              DTS:DTSID="{AE4446EE-B576-499F-9413-ACF673185305}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="Machine failure"
+              DTS:DTSID="{C75904C8-6094-4643-B965-D8E04FB01736}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="TWF"
+              DTS:DTSID="{1D7E893D-2BAF-438D-B308-FFCFF7CED491}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="HDF"
+              DTS:DTSID="{A2D041F9-27C2-41D0-BB46-4F3E3C8D1FED}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="PWF"
+              DTS:DTSID="{F9FE26D6-BDE4-4AC1-9D42-A40DFEBD3AFD}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x002C_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="OSF"
+              DTS:DTSID="{0073AFE8-6474-4B29-8CA8-E6A41F51EBF5}"
+              DTS:CreationName="" />
+            <DTS:FlatFileColumn
+              DTS:ColumnType="Delimited"
+              DTS:ColumnDelimiter="_x000A_"
+              DTS:MaximumWidth="50"
+              DTS:DataType="129"
+              DTS:TextQualified="True"
+              DTS:ObjectName="RNF "
+              DTS:DTSID="{6328D99E-08B8-45C4-92C3-245F026F90E3}"
+              DTS:CreationName="" />
+          </DTS:FlatFileColumns>
+        </DTS:ConnectionManager>
+      </DTS:ObjectData>
+    </DTS:ConnectionManager>
+  </DTS:ConnectionManagers>
+  <DTS:Variables />
+  <DTS:Executables>
+    <DTS:Executable
+      DTS:refId="Package\Load_raw_ai4i"
+      DTS:CreationName="Microsoft.Pipeline"
+      DTS:Description="Data Flow Task"
+      DTS:DTSID="{7C910367-9652-423F-85E5-46FED92398BC}"
+      DTS:ExecutableType="Microsoft.Pipeline"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Load_raw_ai4i"
+      DTS:TaskContact="Performs high-performance data extraction, transformation and loading;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <pipeline
+          version="1">
+          <components>
+            <component
+              refId="Package\Load_raw_ai4i\Data Conversion"
+              componentClassID="Microsoft.DataConvert"
+              contactInfo="Data Conversion;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;0"
+              description="Data Conversion"
+              name="Data Conversion"
+              usesDispositions="true">
+              <inputs>
+                <input
+                  refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input]"
+                  name="Data Conversion Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[UDI]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="UDI"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[UDI]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[Product ID]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Product ID"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Product ID]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[Type]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Type"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Type]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[Air temperature  K ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Air temperature  K "
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Air temperature  K ]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[Process temperature  K ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Process temperature  K "
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Process temperature  K ]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[Rotational speed  rpm ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Rotational speed  rpm "
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Rotational speed  rpm ]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[Torque  Nm ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Torque  Nm "
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Torque  Nm ]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[Tool wear  min ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Tool wear  min "
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Tool wear  min ]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[Machine failure]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="Machine failure"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Machine failure]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[TWF]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="TWF"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[TWF]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[HDF]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="HDF"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[HDF]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[PWF]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="PWF"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[PWF]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[OSF]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="OSF"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[OSF]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input].Columns[RNF ]"
+                      cachedCodepage="65001"
+                      cachedDataType="str"
+                      cachedLength="50"
+                      cachedName="RNF "
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[RNF ]" />
+                  </inputColumns>
+                  <externalMetadataColumns />
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output]"
+                  exclusionGroup="1"
+                  name="Data Conversion Output"
+                  synchronousInputId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[UDI_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[UDI_converted]"
+                      name="UDI_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[UDI]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Product ID_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Product ID_converted]"
+                      name="Product ID_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Product ID]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Type_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Type_converted]"
+                      name="Type_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Type]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Air temperature  K_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Air temperature  K_converted]"
+                      name="Air temperature  K_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Air temperature  K ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Process temperature  K_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Process temperature  K_converted]"
+                      name="Process temperature  K_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Process temperature  K ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Rotational speed  rpm_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Rotational speed  rpm_converted]"
+                      name="Rotational speed  rpm_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Rotational speed  rpm ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Torque  Nm_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Torque  Nm_converted]"
+                      name="Torque  Nm_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Torque  Nm ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Tool wear  min_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Tool wear  min_converted]"
+                      name="Tool wear  min_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Tool wear  min ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Machine failure_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Machine failure_converted]"
+                      name="Machine failure_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Machine failure]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[TWF_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[TWF_converted]"
+                      name="TWF_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[TWF]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[HDF_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[HDF_converted]"
+                      name="HDF_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[HDF]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[PWF_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[PWF_converted]"
+                      name="PWF_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[PWF]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[OSF_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[OSF_converted]"
+                      name="OSF_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[OSF]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[RNF_converted]"
+                      dataType="wstr"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      length="100"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[RNF_converted]"
+                      name="RNF_converted"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          containsID="true"
+                          dataType="System.Int32"
+                          description="Specifies the input column used as the source of data for the conversion."
+                          name="SourceInputColumnLineageID">#{Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[RNF ]}</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+                <output
+                  refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="Data Conversion Error Output"
+                  synchronousInputId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load_raw_ai4i\Flat File Source"
+              componentClassID="Microsoft.FlatFileSource"
+              contactInfo="Flat File Source;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;1"
+              description="Flat File Source"
+              localeId="1033"
+              name="Flat File Source"
+              usesDispositions="true"
+              version="1">
+              <properties>
+                <property
+                  dataType="System.Boolean"
+                  description="Specifies whether zero-length columns are treated as null."
+                  name="RetainNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of an output column containing the file name. If no name is specified, no output column containing the file name will be generated."
+                  name="FileNameColumnName"></property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load_raw_ai4i\Flat File Source.Connections[FlatFileConnection]"
+                  connectionManagerID="Package.ConnectionManagers[ai4i2020_csv]"
+                  connectionManagerRefId="Package.ConnectionManagers[ai4i2020_csv]"
+                  name="FlatFileConnection" />
+              </connections>
+              <outputs>
+                <output
+                  refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output]"
+                  name="Flat File Source Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[UDI]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[UDI]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[UDI]"
+                      name="UDI"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Product ID]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product ID]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Product ID]"
+                      name="Product ID"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Type]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Type]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Type]"
+                      name="Type"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Air temperature  K ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Air temperature  K ]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Air temperature  K ]"
+                      name="Air temperature  K "
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Process temperature  K ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Process temperature  K ]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Process temperature  K ]"
+                      name="Process temperature  K "
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Rotational speed  rpm ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Rotational speed  rpm ]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Rotational speed  rpm ]"
+                      name="Rotational speed  rpm "
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Torque  Nm ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Torque  Nm ]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Torque  Nm ]"
+                      name="Torque  Nm "
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Tool wear  min ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Tool wear  min ]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Tool wear  min ]"
+                      name="Tool wear  min "
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Machine failure]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Machine failure]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[Machine failure]"
+                      name="Machine failure"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[TWF]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TWF]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[TWF]"
+                      name="TWF"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[HDF]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HDF]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[HDF]"
+                      name="HDF"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[PWF]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PWF]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[PWF]"
+                      name="PWF"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[OSF]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[OSF]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[OSF]"
+                      name="OSF"
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[RNF ]"
+                      codePage="65001"
+                      dataType="str"
+                      errorOrTruncationOperation="Conversion"
+                      errorRowDisposition="FailComponent"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[RNF ]"
+                      length="50"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].Columns[RNF ]"
+                      name="RNF "
+                      truncationRowDisposition="FailComponent">
+                      <properties>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the column uses the faster, locale-neutral parsing routines."
+                          name="FastParse">false</property>
+                        <property
+                          dataType="System.Boolean"
+                          description="Indicates whether the data is in binary format."
+                          name="UseBinaryFormat">false</property>
+                      </properties>
+                    </outputColumn>
+                  </outputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[UDI]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="UDI" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Product ID]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Product ID" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Type]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Type" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Air temperature  K ]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Air temperature  K " />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Process temperature  K ]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Process temperature  K " />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Rotational speed  rpm ]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Rotational speed  rpm " />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Torque  Nm ]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Torque  Nm " />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Tool wear  min ]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Tool wear  min " />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[Machine failure]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="Machine failure" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[TWF]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="TWF" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[HDF]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="HDF" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[PWF]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="PWF" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[OSF]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="OSF" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output].ExternalColumns[RNF ]"
+                      codePage="65001"
+                      dataType="str"
+                      length="50"
+                      name="RNF " />
+                  </externalMetadataColumns>
+                </output>
+                <output
+                  refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Error Output]"
+                  isErrorOut="true"
+                  name="Flat File Source Error Output">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      codePage="65001"
+                      dataType="text"
+                      description="Flat File Source Error Output Column"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Error Output].Columns[Flat File Source Error Output Column]"
+                      name="Flat File Source Error Output Column" />
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+            <component
+              refId="Package\Load_raw_ai4i\OLE DB Destination"
+              componentClassID="Microsoft.OLEDBDestination"
+              contactInfo="OLE DB Destination;Microsoft Corporation; Microsoft SQL Server; (C) Microsoft Corporation; All Rights Reserved; http://www.microsoft.com/sql/support;4"
+              description="OLE DB Destination"
+              name="OLE DB Destination"
+              usesDispositions="true"
+              version="4">
+              <properties>
+                <property
+                  dataType="System.Int32"
+                  description="The number of seconds before a command times out.  A value of 0 indicates an infinite time-out."
+                  name="CommandTimeout">0</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the name of the database object used to open a rowset."
+                  name="OpenRowset">[stg].[raw_ai4i]</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies the variable that contains the name of the database object used to open a rowset."
+                  name="OpenRowsetVariable"></property>
+                <property
+                  dataType="System.String"
+                  description="The SQL command to be executed."
+                  name="SqlCommand"
+                  UITypeEditor="Microsoft.DataTransformationServices.Controls.ModalMultilineStringEditor"></property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the column code page to use when code page information is unavailable from the data source."
+                  name="DefaultCodePage">1252</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Forces the use of the DefaultCodePage property value when describing character data."
+                  name="AlwaysUseDefaultCodePage">false</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies the mode used to access the database."
+                  name="AccessMode"
+                  typeConverter="AccessMode">3</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the values supplied for identity columns will be copied to the destination. If false, values for identity columns will be auto-generated at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepIdentity">false</property>
+                <property
+                  dataType="System.Boolean"
+                  description="Indicates whether the columns containing null will have null inserted in the destination. If false, columns containing null will have their default values inserted at the destination. Applies only if fast load is turned on."
+                  name="FastLoadKeepNulls">true</property>
+                <property
+                  dataType="System.String"
+                  description="Specifies options to be used with fast load.  Applies only if fast load is turned on."
+                  name="FastLoadOptions">TABLOCK,CHECK_CONSTRAINTS</property>
+                <property
+                  dataType="System.Int32"
+                  description="Specifies when commits are issued during data insertion.  A value of 0 specifies that one commit will be issued at the end of data insertion.  Applies only if fast load is turned on."
+                  name="FastLoadMaxInsertCommitSize">2147483647</property>
+              </properties>
+              <connections>
+                <connection
+                  refId="Package\Load_raw_ai4i\OLE DB Destination.Connections[OleDbConnection]"
+                  connectionManagerID="{3A00C052-BACC-4356-9703-68FD743EB201}:external"
+                  connectionManagerRefId="Project.ConnectionManagers[ManufacturingBI]"
+                  description="The OLE DB runtime connection used to access the database."
+                  name="OleDbConnection" />
+              </connections>
+              <inputs>
+                <input
+                  refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input]"
+                  errorOrTruncationOperation="Insert"
+                  errorRowDisposition="FailComponent"
+                  hasSideEffects="true"
+                  name="OLE DB Destination Input">
+                  <inputColumns>
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[UDI_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="UDI_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[udi]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[UDI_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Product ID_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Product ID_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_id]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Product ID_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Type_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Type_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Type_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Air temperature  K_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Air temperature  K_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[air_temperature]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Air temperature  K_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Process temperature  K_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Process temperature  K_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[process_temperature]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Process temperature  K_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Rotational speed  rpm_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Rotational speed  rpm_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[rotational_speed]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Rotational speed  rpm_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Torque  Nm_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Torque  Nm_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[torque]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Torque  Nm_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Tool wear  min_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Tool wear  min_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[tool_wear]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Tool wear  min_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[Machine failure_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="Machine failure_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[machine_failure]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[Machine failure_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[TWF_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="TWF_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[twf]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[TWF_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[HDF_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="HDF_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hdf]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[HDF_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[PWF_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="PWF_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[pwf]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[PWF_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[OSF_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="OSF_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[osf]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[OSF_converted]" />
+                    <inputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].Columns[RNF_converted]"
+                      cachedDataType="wstr"
+                      cachedLength="100"
+                      cachedName="RNF_converted"
+                      externalMetadataColumnId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[rnf]"
+                      lineageId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output].Columns[RNF_converted]" />
+                  </inputColumns>
+                  <externalMetadataColumns
+                    isUsed="True">
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[udi]"
+                      dataType="wstr"
+                      length="100"
+                      name="udi" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[product_id]"
+                      dataType="wstr"
+                      length="100"
+                      name="product_id" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[type]"
+                      dataType="wstr"
+                      length="100"
+                      name="type" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[air_temperature]"
+                      dataType="wstr"
+                      length="100"
+                      name="air_temperature" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[process_temperature]"
+                      dataType="wstr"
+                      length="100"
+                      name="process_temperature" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[rotational_speed]"
+                      dataType="wstr"
+                      length="100"
+                      name="rotational_speed" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[torque]"
+                      dataType="wstr"
+                      length="100"
+                      name="torque" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[tool_wear]"
+                      dataType="wstr"
+                      length="100"
+                      name="tool_wear" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[machine_failure]"
+                      dataType="wstr"
+                      length="100"
+                      name="machine_failure" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[twf]"
+                      dataType="wstr"
+                      length="100"
+                      name="twf" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[hdf]"
+                      dataType="wstr"
+                      length="100"
+                      name="hdf" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[pwf]"
+                      dataType="wstr"
+                      length="100"
+                      name="pwf" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[osf]"
+                      dataType="wstr"
+                      length="100"
+                      name="osf" />
+                    <externalMetadataColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input].ExternalColumns[rnf]"
+                      dataType="wstr"
+                      length="100"
+                      name="rnf" />
+                  </externalMetadataColumns>
+                </input>
+              </inputs>
+              <outputs>
+                <output
+                  refId="Package\Load_raw_ai4i\OLE DB Destination.Outputs[OLE DB Destination Error Output]"
+                  exclusionGroup="1"
+                  isErrorOut="true"
+                  name="OLE DB Destination Error Output"
+                  synchronousInputId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input]">
+                  <outputColumns>
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      dataType="i4"
+                      lineageId="Package\Load_raw_ai4i\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorCode]"
+                      name="ErrorCode"
+                      specialFlags="1" />
+                    <outputColumn
+                      refId="Package\Load_raw_ai4i\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      dataType="i4"
+                      lineageId="Package\Load_raw_ai4i\OLE DB Destination.Outputs[OLE DB Destination Error Output].Columns[ErrorColumn]"
+                      name="ErrorColumn"
+                      specialFlags="2" />
+                  </outputColumns>
+                  <externalMetadataColumns />
+                </output>
+              </outputs>
+            </component>
+          </components>
+          <paths>
+            <path
+              refId="Package\Load_raw_ai4i.Paths[Data Conversion Output]"
+              endId="Package\Load_raw_ai4i\OLE DB Destination.Inputs[OLE DB Destination Input]"
+              name="Data Conversion Output"
+              startId="Package\Load_raw_ai4i\Data Conversion.Outputs[Data Conversion Output]" />
+            <path
+              refId="Package\Load_raw_ai4i.Paths[Flat File Source Output]"
+              endId="Package\Load_raw_ai4i\Data Conversion.Inputs[Data Conversion Input]"
+              name="Flat File Source Output"
+              startId="Package\Load_raw_ai4i\Flat File Source.Outputs[Flat File Source Output]" />
+          </paths>
+        </pipeline>
+      </DTS:ObjectData>
+    </DTS:Executable>
+    <DTS:Executable
+      DTS:refId="Package\Truncate_stg_raw_ai4i"
+      DTS:CreationName="Microsoft.ExecuteSQLTask"
+      DTS:Description="Execute SQL Task"
+      DTS:DTSID="{5A4C46B5-ABC6-43DB-A02B-FEFD96574156}"
+      DTS:ExecutableType="Microsoft.ExecuteSQLTask"
+      DTS:LocaleID="-1"
+      DTS:ObjectName="Truncate_stg_raw_ai4i"
+      DTS:TaskContact="Execute SQL Task; Microsoft Corporation; SQL Server 2025; © 2025 Microsoft Corporation; All Rights Reserved;http://www.microsoft.com/sql/support/default.asp;1"
+      DTS:ThreadHint="0">
+      <DTS:Variables />
+      <DTS:ObjectData>
+        <SQLTask:SqlTaskData
+          SQLTask:Connection="{3A00C052-BACC-4356-9703-68FD743EB201}"
+          SQLTask:SqlStatementSource="TRUNCATE TABLE stg.raw_ai4i" xmlns:SQLTask="www.microsoft.com/sqlserver/dts/tasks/sqltask" />
+      </DTS:ObjectData>
+    </DTS:Executable>
+  </DTS:Executables>
+  <DTS:PrecedenceConstraints>
+    <DTS:PrecedenceConstraint
+      DTS:refId="Package.PrecedenceConstraints[Constraint]"
+      DTS:CreationName=""
+      DTS:DTSID="{0BB727E0-5DBB-454C-B11F-0E82164FE4C2}"
+      DTS:From="Package\Truncate_stg_raw_ai4i"
+      DTS:LogicalAnd="True"
+      DTS:ObjectName="Constraint"
+      DTS:To="Package\Load_raw_ai4i" />
+  </DTS:PrecedenceConstraints>
+  <DTS:DesignTimeProperties><![CDATA[<?xml version="1.0"?>
+<!--This CDATA section contains the layout information of the package. The section includes information such as (x,y) coordinates, width, and height.-->
+<!--If you manually edit this section and make a mistake, you can delete it. -->
+<!--The package will still be able to load normally but the previous layout information will be lost and the designer will automatically re-arrange the elements on the design surface.-->
+<Objects
+  Version="8">
+  <!--Each node below will contain properties that do not affect runtime behavior.-->
+  <Package
+    design-time-name="Package">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="4" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="186,42"
+          Id="Package\Truncate_stg_raw_ai4i"
+          TopLeft="236.5,35.75" />
+        <NodeLayout
+          Size="147,42"
+          Id="Package\Load_raw_ai4i"
+          TopLeft="256,165.25" />
+        <EdgeLayout
+          Id="Package.PrecedenceConstraints[Constraint]"
+          TopLeft="329.5,77.75">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,87.5"
+              Start="0,0"
+              End="0,80">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,80" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </Package>
+  <TaskHost
+    design-time-name="Package\Load_raw_ai4i">
+    <LayoutInfo>
+      <GraphLayout
+        Capacity="8" xmlns="clr-namespace:Microsoft.SqlServer.IntegrationServices.Designer.Model.Serialization;assembly=Microsoft.SqlServer.IntegrationServices.Graph" xmlns:mssgle="clr-namespace:Microsoft.SqlServer.Graph.LayoutEngine;assembly=Microsoft.SqlServer.Graph" xmlns:assembly="http://schemas.microsoft.com/winfx/2006/xaml">
+        <NodeLayout
+          Size="151,42"
+          Id="Package\Load_raw_ai4i\Flat File Source"
+          TopLeft="246.75,32" />
+        <NodeLayout
+          Size="171,42"
+          Id="Package\Load_raw_ai4i\OLE DB Destination"
+          TopLeft="236.75,175" />
+        <NodeLayout
+          Size="156,42"
+          Id="Package\Load_raw_ai4i\Data Conversion"
+          TopLeft="244.5,106.5" />
+        <EdgeLayout
+          Id="Package\Load_raw_ai4i.Paths[Flat File Source Output]"
+          TopLeft="322.375,74">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,32.5"
+              Start="0,0"
+              End="0,25">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,25" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+        <EdgeLayout
+          Id="Package\Load_raw_ai4i.Paths[Data Conversion Output]"
+          TopLeft="322.375,148.5">
+          <EdgeLayout.Curve>
+            <mssgle:Curve
+              StartConnector="{assembly:Null}"
+              EndConnector="0,26.5"
+              Start="0,0"
+              End="0,19">
+              <mssgle:Curve.Segments>
+                <mssgle:SegmentCollection
+                  Capacity="5">
+                  <mssgle:LineSegment
+                    End="0,19" />
+                </mssgle:SegmentCollection>
+              </mssgle:Curve.Segments>
+            </mssgle:Curve>
+          </EdgeLayout.Curve>
+          <EdgeLayout.Labels>
+            <EdgeLabelCollection />
+          </EdgeLayout.Labels>
+        </EdgeLayout>
+      </GraphLayout>
+    </LayoutInfo>
+  </TaskHost>
+  <PipelineComponentMetadata
+    design-time-name="Package\Load_raw_ai4i\OLE DB Destination">
+    <Properties>
+      <Property>
+        <Name>DataSourceViewID</Name>
+      </Property>
+      <Property>
+        <Name>TableInfoObjectType</Name>
+        <Value
+          type="q2:string">Table</Value>
+      </Property>
+    </Properties>
+  </PipelineComponentMetadata>
+</Objects>]]></DTS:DesignTimeProperties>
+</DTS:Executable>
