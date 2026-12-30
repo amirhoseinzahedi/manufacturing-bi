@@ -3,6 +3,1572 @@
   "compatibilityLevel": 1600,
   "model": {
     "culture": "en-US",
+    "discourageImplicitMeasures": true,
+    "dataSources": [
+      {
+        "type": "structured",
+        "name": "SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI",
+        "connectionDetails": {
+          "protocol": "tds",
+          "address": {
+            "server": "AMIRHOSEIN-LPC\\SQLSERVER2022",
+            "database": "ManufacturingBI"
+          },
+          "authentication": null,
+          "query": null
+        },
+        "credential": {
+          "AuthenticationKind": "UsernamePassword",
+          "kind": "SQL",
+          "path": "amirhosein-lpc\\sqlserver2022;ManufacturingBI",
+          "Username": "sa",
+          "EncryptConnection": false
+        }
+      }
+    ],
+    "tables": [
+      {
+        "name": "Customer",
+        "columns": [
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "customer_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Surrogate key. -1 = Unknown (used when an order has no customer, rule S02)."
+          },
+          {
+            "name": "Customer Code",
+            "dataType": "string",
+            "sourceColumn": "customer_code",
+            "summarizeBy": "none",
+            "description": "Business code (C01 to C15). Unique."
+          },
+          {
+            "name": "Customer Name",
+            "dataType": "string",
+            "sourceColumn": "customer_name",
+            "summarizeBy": "none",
+            "description": "Name of the customer (fictional)."
+          },
+          {
+            "name": "Region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "summarizeBy": "none",
+            "description": "Region of the customer (province)."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_customer = Source{[Schema=\"dwh\",Item=\"dim_customer\"]}[Data]",
+                "in",
+                "    dwh_dim_customer"
+              ]
+            }
+          }
+        ],
+        "description": "Customers. Grain: customer. Rows after a full load of the sample data: 16."
+      },
+      {
+        "name": "Date",
+        "columns": [
+          {
+            "name": "Date Key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Smart key yyyymmdd, for example 20260315. -1 = Unknown date."
+          },
+          {
+            "name": "Full Date",
+            "dataType": "dateTime",
+            "sourceColumn": "full_date",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd",
+            "description": "Calendar date (Gregorian).",
+            "isKey": true
+          },
+          {
+            "name": "Year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "summarizeBy": "none",
+            "description": "Gregorian year."
+          },
+          {
+            "name": "Quarter",
+            "dataType": "int64",
+            "sourceColumn": "quarter",
+            "summarizeBy": "none",
+            "description": "Gregorian quarter, 1 to 4."
+          },
+          {
+            "name": "Month Number",
+            "dataType": "int64",
+            "sourceColumn": "month_number",
+            "summarizeBy": "none",
+            "description": "Gregorian month, 1 to 12."
+          },
+          {
+            "name": "Month Name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "summarizeBy": "none",
+            "sortByColumn": "Month Number",
+            "description": "English month name."
+          },
+          {
+            "name": "Day Of Month",
+            "dataType": "int64",
+            "sourceColumn": "day_of_month",
+            "summarizeBy": "none",
+            "description": "Day of the Gregorian month."
+          },
+          {
+            "name": "Day Of Week Number",
+            "dataType": "int64",
+            "sourceColumn": "day_of_week_number",
+            "summarizeBy": "none",
+            "description": "Plant calendar: 1 = Saturday ... 7 = Friday."
+          },
+          {
+            "name": "Day Name",
+            "dataType": "string",
+            "sourceColumn": "day_name",
+            "summarizeBy": "none",
+            "sortByColumn": "Day Of Week Number",
+            "description": "English day name."
+          },
+          {
+            "name": "ISO Week",
+            "dataType": "int64",
+            "sourceColumn": "iso_week",
+            "summarizeBy": "none",
+            "description": "ISO week number."
+          },
+          {
+            "name": "Is Weekend",
+            "dataType": "boolean",
+            "sourceColumn": "is_weekend",
+            "summarizeBy": "none",
+            "description": "1 on Friday (the plant's weekend)."
+          },
+          {
+            "name": "Is Holiday",
+            "dataType": "boolean",
+            "sourceColumn": "is_holiday",
+            "summarizeBy": "none",
+            "description": "1 on the fixed solar-calendar public holidays (1-4, 12 and 13 Farvardin, 14 and 15 Khordad, 22 Bahman). Religious holidays that depend on the lunar calendar are not included."
+          },
+          {
+            "name": "Jalali Year",
+            "dataType": "int64",
+            "sourceColumn": "jalali_year",
+            "summarizeBy": "none",
+            "description": "Jalali (Persian) year."
+          },
+          {
+            "name": "Jalali Month Number",
+            "dataType": "int64",
+            "sourceColumn": "jalali_month_number",
+            "summarizeBy": "none",
+            "description": "Jalali month, 1 to 12."
+          },
+          {
+            "name": "Jalali Month Name",
+            "dataType": "string",
+            "sourceColumn": "jalali_month_name",
+            "summarizeBy": "none",
+            "sortByColumn": "Jalali Month Number",
+            "description": "Jalali month name (transliterated)."
+          },
+          {
+            "name": "Jalali Day",
+            "dataType": "int64",
+            "sourceColumn": "jalali_day",
+            "summarizeBy": "none",
+            "description": "Day of the Jalali month."
+          },
+          {
+            "name": "Jalali Year Month",
+            "dataType": "string",
+            "sourceColumn": "jalali_year_month",
+            "summarizeBy": "none",
+            "description": "Jalali year and month as text, for example 1405-01. Sorts correctly."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_date = Source{[Schema=\"dwh\",Item=\"dim_date\"]}[Data],",
+                "    #\"Known dates\" = Table.SelectRows(dwh_dim_date, each [date_key] <> -1)",
+                "in",
+                "    #\"Known dates\""
+              ]
+            }
+          }
+        ],
+        "description": "Calendar, Gregorian and Jalali. Grain: date, one row per day plus Unknown. Rows after a full load of the sample data: 1,462.",
+        "dataCategory": "Time",
+        "hierarchies": [
+          {
+            "name": "Calendar",
+            "levels": [
+              {
+                "name": "Year",
+                "ordinal": 0,
+                "column": "Year"
+              },
+              {
+                "name": "Quarter",
+                "ordinal": 1,
+                "column": "Quarter"
+              },
+              {
+                "name": "Month Name",
+                "ordinal": 2,
+                "column": "Month Name"
+              },
+              {
+                "name": "Full Date",
+                "ordinal": 3,
+                "column": "Full Date"
+              }
+            ]
+          },
+          {
+            "name": "Jalali Calendar",
+            "levels": [
+              {
+                "name": "Jalali Year",
+                "ordinal": 0,
+                "column": "Jalali Year"
+              },
+              {
+                "name": "Jalali Month Name",
+                "ordinal": 1,
+                "column": "Jalali Month Name"
+              },
+              {
+                "name": "Jalali Day",
+                "ordinal": 2,
+                "column": "Jalali Day"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "Defect Type",
+        "columns": [
+          {
+            "name": "Defect Type Key",
+            "dataType": "int64",
+            "sourceColumn": "defect_type_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Surrogate key. -1 = Unknown."
+          },
+          {
+            "name": "Defect Code",
+            "dataType": "string",
+            "sourceColumn": "defect_code",
+            "summarizeBy": "none",
+            "description": "Business code (D01 to D08). Unique."
+          },
+          {
+            "name": "Defect Name",
+            "dataType": "string",
+            "sourceColumn": "defect_name",
+            "summarizeBy": "none",
+            "description": "Name of the defect type."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_defect_type = Source{[Schema=\"dwh\",Item=\"dim_defect_type\"]}[Data]",
+                "in",
+                "    dwh_dim_defect_type"
+              ]
+            }
+          }
+        ],
+        "description": "Types of defect. Grain: defect type. Rows after a full load of the sample data: 9."
+      },
+      {
+        "name": "Line",
+        "columns": [
+          {
+            "name": "Line Key",
+            "dataType": "int64",
+            "sourceColumn": "line_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Surrogate key. -1 = Unknown."
+          },
+          {
+            "name": "Line Code",
+            "dataType": "string",
+            "sourceColumn": "line_code",
+            "summarizeBy": "none",
+            "description": "Business code (L1 to L4). Unique."
+          },
+          {
+            "name": "Line Name",
+            "dataType": "string",
+            "sourceColumn": "line_name",
+            "summarizeBy": "none",
+            "description": "Name of the production line."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_line = Source{[Schema=\"dwh\",Item=\"dim_line\"]}[Data]",
+                "in",
+                "    dwh_dim_line"
+              ]
+            }
+          }
+        ],
+        "description": "Production lines. Grain: line. Rows after a full load of the sample data: 5."
+      },
+      {
+        "name": "Machine",
+        "columns": [
+          {
+            "name": "Machine Key",
+            "dataType": "int64",
+            "sourceColumn": "machine_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Surrogate key. One row per machine version (SCD Type 2). -1 = Unknown."
+          },
+          {
+            "name": "Machine Code",
+            "dataType": "string",
+            "sourceColumn": "machine_code",
+            "summarizeBy": "none",
+            "description": "Business code (M01 to M12). Not unique alone: one machine can have several versions."
+          },
+          {
+            "name": "Machine Name",
+            "dataType": "string",
+            "sourceColumn": "machine_name",
+            "summarizeBy": "none",
+            "description": "Name of the machine."
+          },
+          {
+            "name": "Line Code",
+            "dataType": "string",
+            "sourceColumn": "line_code",
+            "summarizeBy": "none",
+            "description": "Line the machine belongs to in this version. Descriptive attribute, not a relationship; facts carry their own line_key."
+          },
+          {
+            "name": "Install Year",
+            "dataType": "int64",
+            "sourceColumn": "install_year",
+            "summarizeBy": "none",
+            "description": "Year the machine was installed."
+          },
+          {
+            "name": "Valid From",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_from",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "First day this version is valid. 1900-01-01 for the first version of a machine."
+          },
+          {
+            "name": "Valid To",
+            "dataType": "dateTime",
+            "sourceColumn": "valid_to",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Day this version stops being valid (exclusive). 9999-12-31 for the current version. A fact is matched with valid_from <= date < valid_to."
+          },
+          {
+            "name": "Is Current",
+            "dataType": "boolean",
+            "sourceColumn": "is_current",
+            "summarizeBy": "none",
+            "description": "1 for the current version of the machine."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_machine = Source{[Schema=\"dwh\",Item=\"dim_machine\"]}[Data]",
+                "in",
+                "    dwh_dim_machine"
+              ]
+            }
+          }
+        ],
+        "description": "Machines with history (SCD Type 2). Grain: machine version. Rows after a full load of the sample data: 13."
+      },
+      {
+        "name": "Product",
+        "columns": [
+          {
+            "name": "Product Key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Surrogate key. -1 = Unknown (used when the source has no product)."
+          },
+          {
+            "name": "Product Code",
+            "dataType": "string",
+            "sourceColumn": "product_code",
+            "summarizeBy": "none",
+            "description": "Business code (P01 to P08). Unique."
+          },
+          {
+            "name": "Product Name",
+            "dataType": "string",
+            "sourceColumn": "product_name",
+            "summarizeBy": "none",
+            "description": "Name of the product."
+          },
+          {
+            "name": "Line Code",
+            "dataType": "string",
+            "sourceColumn": "line_code",
+            "summarizeBy": "none",
+            "description": "Line that makes the product. Used to give a sales order its line_key."
+          },
+          {
+            "name": "Ideal Cycle Sec",
+            "dataType": "int64",
+            "sourceColumn": "ideal_cycle_sec",
+            "summarizeBy": "none",
+            "description": "Ideal (fastest sustainable) seconds per unit. Master value used by rule P07 when a production row has a cycle time of 0."
+          },
+          {
+            "name": "Unit Cost",
+            "dataType": "double",
+            "sourceColumn": "unit_cost",
+            "summarizeBy": "none",
+            "description": "Standard cost of one unit."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_product = Source{[Schema=\"dwh\",Item=\"dim_product\"]}[Data]",
+                "in",
+                "    dwh_dim_product"
+              ]
+            }
+          }
+        ],
+        "description": "Products. Grain: product. Rows after a full load of the sample data: 9."
+      },
+      {
+        "name": "Product Type",
+        "columns": [
+          {
+            "name": "Product Type Key",
+            "dataType": "int64",
+            "sourceColumn": "product_type_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Surrogate key. -1 = Unknown."
+          },
+          {
+            "name": "Type Code",
+            "dataType": "string",
+            "sourceColumn": "type_code",
+            "summarizeBy": "none",
+            "description": "Quality variant of the product in the public dataset: L low, M medium, H high."
+          },
+          {
+            "name": "Type Name",
+            "dataType": "string",
+            "sourceColumn": "type_name",
+            "summarizeBy": "none",
+            "description": "Name of the variant."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_product_type = Source{[Schema=\"dwh\",Item=\"dim_product_type\"]}[Data]",
+                "in",
+                "    dwh_dim_product_type"
+              ]
+            }
+          }
+        ],
+        "description": "Quality variants of the public dataset. Grain: quality variant. Rows after a full load of the sample data: 4."
+      },
+      {
+        "name": "Shift",
+        "columns": [
+          {
+            "name": "Shift Key",
+            "dataType": "int64",
+            "sourceColumn": "shift_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Surrogate key. -1 = Unknown."
+          },
+          {
+            "name": "Shift Code",
+            "dataType": "string",
+            "sourceColumn": "shift_code",
+            "summarizeBy": "none",
+            "description": "Business code: S1, S2, S3."
+          },
+          {
+            "name": "Shift Name",
+            "dataType": "string",
+            "sourceColumn": "shift_name",
+            "summarizeBy": "none",
+            "sortByColumn": "Shift Key",
+            "description": "Morning, Evening or Night."
+          },
+          {
+            "name": "Start Hour",
+            "dataType": "int64",
+            "sourceColumn": "start_hour",
+            "summarizeBy": "none",
+            "description": "Hour the shift starts (0 to 23)."
+          },
+          {
+            "name": "End Hour",
+            "dataType": "int64",
+            "sourceColumn": "end_hour",
+            "summarizeBy": "none",
+            "description": "Hour the shift ends (0 to 23)."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_shift = Source{[Schema=\"dwh\",Item=\"dim_shift\"]}[Data]",
+                "in",
+                "    dwh_dim_shift"
+              ]
+            }
+          }
+        ],
+        "description": "Shifts. Grain: shift. Rows after a full load of the sample data: 4."
+      },
+      {
+        "name": "Stop Reason",
+        "columns": [
+          {
+            "name": "Stop Reason Key",
+            "dataType": "int64",
+            "sourceColumn": "stop_reason_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Surrogate key. -1 = Unknown (used when the source has no reason, rule D04)."
+          },
+          {
+            "name": "Reason Code",
+            "dataType": "string",
+            "sourceColumn": "reason_code",
+            "summarizeBy": "none",
+            "description": "Business code (R01 to R11). Unique."
+          },
+          {
+            "name": "Reason Name",
+            "dataType": "string",
+            "sourceColumn": "reason_name",
+            "summarizeBy": "none",
+            "description": "Name of the stop reason."
+          },
+          {
+            "name": "Category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "summarizeBy": "none",
+            "description": "Planned, Unplanned or Unknown."
+          },
+          {
+            "name": "Is Failure",
+            "dataType": "boolean",
+            "sourceColumn": "is_failure",
+            "summarizeBy": "none",
+            "description": "1 if the reason is a machine failure. Only these stops count in MTBF and MTTR (R03, R04, R11)."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_dim_stop_reason = Source{[Schema=\"dwh\",Item=\"dim_stop_reason\"]}[Data]",
+                "in",
+                "    dwh_dim_stop_reason"
+              ]
+            }
+          }
+        ],
+        "description": "Reasons for a machine stop. Grain: stop reason. Rows after a full load of the sample data: 12."
+      },
+      {
+        "name": "Defect",
+        "columns": [
+          {
+            "name": "Defect Key",
+            "dataType": "int64",
+            "sourceColumn": "defect_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Surrogate key."
+          },
+          {
+            "name": "Date Key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Production day of the defect."
+          },
+          {
+            "name": "Line Key",
+            "dataType": "int64",
+            "sourceColumn": "line_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Line of the machine on that day."
+          },
+          {
+            "name": "Machine Key",
+            "dataType": "int64",
+            "sourceColumn": "machine_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Machine version valid on that day."
+          },
+          {
+            "name": "Shift Key",
+            "dataType": "int64",
+            "sourceColumn": "shift_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Shift of the defect."
+          },
+          {
+            "name": "Product Key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Product, taken from the fact_production row of the same day, machine and shift (the defect file has no product). -1 if there is no such row (rule Q03)."
+          },
+          {
+            "name": "Defect Type Key",
+            "dataType": "int64",
+            "sourceColumn": "defect_type_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Type of the defect."
+          },
+          {
+            "name": "Source Defect ID",
+            "dataType": "int64",
+            "sourceColumn": "source_defect_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "defect_id of the source file. Unique (rule Q01)."
+          },
+          {
+            "name": "Defect Qty",
+            "dataType": "int64",
+            "sourceColumn": "defect_qty",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Number of defective units. Never negative (rule Q05)."
+          },
+          {
+            "name": "Etl Batch ID",
+            "dataType": "int64",
+            "sourceColumn": "etl_batch_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "ETL run that loaded (or last updated) this row. Lineage back to etl.etl_batch."
+          },
+          {
+            "name": "Source Load Date",
+            "dataType": "dateTime",
+            "sourceColumn": "source_load_date",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Date the source system delivered the row. Used for the incremental load. For fact_sales it is the order's last_updated_date."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_fact_defect = Source{[Schema=\"dwh\",Item=\"fact_defect\"]}[Data]",
+                "in",
+                "    dwh_fact_defect"
+              ]
+            }
+          }
+        ],
+        "description": "Defects by type. Grain: one defect type, one machine, one shift, one day. Rows after a full load of the sample data: 122,550."
+      },
+      {
+        "name": "Downtime",
+        "columns": [
+          {
+            "name": "Downtime Key",
+            "dataType": "int64",
+            "sourceColumn": "downtime_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Surrogate key."
+          },
+          {
+            "name": "Date Key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Production day of the stop."
+          },
+          {
+            "name": "Line Key",
+            "dataType": "int64",
+            "sourceColumn": "line_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Line of the machine on that day."
+          },
+          {
+            "name": "Machine Key",
+            "dataType": "int64",
+            "sourceColumn": "machine_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Machine version valid on that day."
+          },
+          {
+            "name": "Shift Key",
+            "dataType": "int64",
+            "sourceColumn": "shift_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Shift of the stop."
+          },
+          {
+            "name": "Stop Reason Key",
+            "dataType": "int64",
+            "sourceColumn": "stop_reason_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Reason of the stop. -1 when missing (rule D04)."
+          },
+          {
+            "name": "Source Event ID",
+            "dataType": "int64",
+            "sourceColumn": "source_event_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "event_id of the source file. Unique (rule D01)."
+          },
+          {
+            "name": "Stop Start",
+            "dataType": "dateTime",
+            "sourceColumn": "stop_start",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "description": "Start of the stop."
+          },
+          {
+            "name": "Stop End",
+            "dataType": "dateTime",
+            "sourceColumn": "stop_end",
+            "summarizeBy": "none",
+            "formatString": "yyyy-mm-dd hh:nn:ss",
+            "description": "End of the stop. Never before stop_start."
+          },
+          {
+            "name": "Duration Min",
+            "dataType": "int64",
+            "sourceColumn": "duration_min",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Duration in minutes. Always > 0 (rule D03)."
+          },
+          {
+            "name": "Etl Batch ID",
+            "dataType": "int64",
+            "sourceColumn": "etl_batch_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "ETL run that loaded (or last updated) this row. Lineage back to etl.etl_batch."
+          },
+          {
+            "name": "Source Load Date",
+            "dataType": "dateTime",
+            "sourceColumn": "source_load_date",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Date the source system delivered the row. Used for the incremental load. For fact_sales it is the order's last_updated_date."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_fact_downtime = Source{[Schema=\"dwh\",Item=\"fact_downtime\"]}[Data]",
+                "in",
+                "    dwh_fact_downtime"
+              ]
+            }
+          }
+        ],
+        "description": "Machine stop events. Grain: one stop event. Rows after a full load of the sample data: 58,030."
+      },
+      {
+        "name": "Machine Reading",
+        "columns": [
+          {
+            "name": "Reading Key",
+            "dataType": "int64",
+            "sourceColumn": "reading_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Surrogate key."
+          },
+          {
+            "name": "Source UDI",
+            "dataType": "int64",
+            "sourceColumn": "source_udi",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "UDI of the file (1 to 10,000). Unique (rule A01)."
+          },
+          {
+            "name": "Product ID",
+            "dataType": "string",
+            "sourceColumn": "product_id",
+            "summarizeBy": "none",
+            "description": "Product ID of the file, for example M14860. Its first letter equals the type."
+          },
+          {
+            "name": "Product Type Key",
+            "dataType": "int64",
+            "sourceColumn": "product_type_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Quality variant of the product."
+          },
+          {
+            "name": "Air Temperature K",
+            "dataType": "double",
+            "sourceColumn": "air_temperature_k",
+            "summarizeBy": "none",
+            "formatString": "0.0",
+            "description": "Air temperature in kelvin."
+          },
+          {
+            "name": "Process Temperature K",
+            "dataType": "double",
+            "sourceColumn": "process_temperature_k",
+            "summarizeBy": "none",
+            "formatString": "0.0",
+            "description": "Process temperature in kelvin."
+          },
+          {
+            "name": "Rotational Speed RPM",
+            "dataType": "int64",
+            "sourceColumn": "rotational_speed_rpm",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Rotational speed in revolutions per minute."
+          },
+          {
+            "name": "Torque Nm",
+            "dataType": "double",
+            "sourceColumn": "torque_nm",
+            "summarizeBy": "none",
+            "formatString": "0.0",
+            "description": "Torque in newton metres."
+          },
+          {
+            "name": "Tool Wear Min",
+            "dataType": "int64",
+            "sourceColumn": "tool_wear_min",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Minutes of tool use."
+          },
+          {
+            "name": "Machine Failure",
+            "dataType": "boolean",
+            "sourceColumn": "machine_failure",
+            "summarizeBy": "none",
+            "description": "The label of the dataset: 1 if the machine failed in this reading. See rule A03: in some rows it disagrees with the failure modes."
+          },
+          {
+            "name": "TWF",
+            "dataType": "boolean",
+            "sourceColumn": "twf",
+            "summarizeBy": "none",
+            "description": "Tool wear failure flag."
+          },
+          {
+            "name": "HDF",
+            "dataType": "boolean",
+            "sourceColumn": "hdf",
+            "summarizeBy": "none",
+            "description": "Heat dissipation failure flag."
+          },
+          {
+            "name": "PWF",
+            "dataType": "boolean",
+            "sourceColumn": "pwf",
+            "summarizeBy": "none",
+            "description": "Power failure flag."
+          },
+          {
+            "name": "OSF",
+            "dataType": "boolean",
+            "sourceColumn": "osf",
+            "summarizeBy": "none",
+            "description": "Overstrain failure flag."
+          },
+          {
+            "name": "RNF",
+            "dataType": "boolean",
+            "sourceColumn": "rnf",
+            "summarizeBy": "none",
+            "description": "Random failure flag."
+          },
+          {
+            "name": "Failure Mode Count",
+            "dataType": "int64",
+            "sourceColumn": "failure_mode_count",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Computed: number of the five failure-mode flags that are 1."
+          },
+          {
+            "name": "Etl Batch ID",
+            "dataType": "int64",
+            "sourceColumn": "etl_batch_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "ETL run that loaded (or last updated) this row. Lineage back to etl.etl_batch."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_fact_machine_reading = Source{[Schema=\"dwh\",Item=\"fact_machine_reading\"]}[Data]",
+                "in",
+                "    dwh_fact_machine_reading"
+              ]
+            }
+          }
+        ],
+        "description": "Sensor readings and failure labels of the public AI4I 2020 dataset. Grain: one reading (one row of the file). Rows after a full load of the sample data: 10,000."
+      },
+      {
+        "name": "Production",
+        "columns": [
+          {
+            "name": "Production Key",
+            "dataType": "int64",
+            "sourceColumn": "production_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Surrogate key."
+          },
+          {
+            "name": "Date Key",
+            "dataType": "int64",
+            "sourceColumn": "date_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Production day (not the load day)."
+          },
+          {
+            "name": "Line Key",
+            "dataType": "int64",
+            "sourceColumn": "line_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Line of the machine on the production day."
+          },
+          {
+            "name": "Machine Key",
+            "dataType": "int64",
+            "sourceColumn": "machine_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Machine version valid on the production day (SCD Type 2 lookup)."
+          },
+          {
+            "name": "Shift Key",
+            "dataType": "int64",
+            "sourceColumn": "shift_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Shift, after standardizing the code (rule P03)."
+          },
+          {
+            "name": "Product Key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Product made. -1 when the source has no product (rule P06)."
+          },
+          {
+            "name": "Source Record ID",
+            "dataType": "int64",
+            "sourceColumn": "source_record_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "record_id of the source file. Unique: prevents duplicates (rule P01)."
+          },
+          {
+            "name": "Planned Minutes",
+            "dataType": "int64",
+            "sourceColumn": "planned_minutes",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Planned production minutes of the shift (shift length minus breaks). Always > 0."
+          },
+          {
+            "name": "Run Minutes",
+            "dataType": "int64",
+            "sourceColumn": "run_minutes",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Minutes the machine was running. Between 0 and planned_minutes (rule P05)."
+          },
+          {
+            "name": "Downtime Minutes",
+            "dataType": "int64",
+            "sourceColumn": "downtime_minutes",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Computed: planned_minutes - run_minutes."
+          },
+          {
+            "name": "Ideal Cycle Sec",
+            "dataType": "int64",
+            "sourceColumn": "ideal_cycle_sec",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Ideal seconds per unit. When the source says 0 it is replaced by the product master value (rule P07). Not additive."
+          },
+          {
+            "name": "Ideal Run Minutes",
+            "dataType": "double",
+            "sourceColumn": "ideal_run_minutes",
+            "summarizeBy": "none",
+            "description": "Computed: total_count  ideal_cycle_sec / 60. Additive, so Performance is correct at every level."
+          },
+          {
+            "name": "Total Count",
+            "dataType": "int64",
+            "sourceColumn": "total_count",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Units produced. good_count + scrap_count = total_count (rule P04)."
+          },
+          {
+            "name": "Good Count",
+            "dataType": "int64",
+            "sourceColumn": "good_count",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Units that passed quality."
+          },
+          {
+            "name": "Scrap Count",
+            "dataType": "int64",
+            "sourceColumn": "scrap_count",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Units scrapped."
+          },
+          {
+            "name": "Etl Batch ID",
+            "dataType": "int64",
+            "sourceColumn": "etl_batch_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "ETL run that loaded (or last updated) this row. Lineage back to etl.etl_batch."
+          },
+          {
+            "name": "Source Load Date",
+            "dataType": "dateTime",
+            "sourceColumn": "source_load_date",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Date the source system delivered the row. Used for the incremental load. For fact_sales it is the order's last_updated_date."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_fact_production = Source{[Schema=\"dwh\",Item=\"fact_production\"]}[Data]",
+                "in",
+                "    dwh_fact_production"
+              ]
+            }
+          }
+        ],
+        "description": "Shift production: time and counts. Grain: one machine, one shift, one day. Rows after a full load of the sample data: 21,916."
+      },
+      {
+        "name": "Sales",
+        "columns": [
+          {
+            "name": "Sales Key",
+            "dataType": "int64",
+            "sourceColumn": "sales_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Surrogate key."
+          },
+          {
+            "name": "Order Date Key",
+            "dataType": "int64",
+            "sourceColumn": "order_date_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Date the order was placed."
+          },
+          {
+            "name": "Promised Date Key",
+            "dataType": "int64",
+            "sourceColumn": "promised_date_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Date promised to the customer."
+          },
+          {
+            "name": "Delivery Date Key",
+            "dataType": "int64",
+            "sourceColumn": "delivery_date_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Date delivered. -1 while the order is not delivered."
+          },
+          {
+            "name": "Line Key",
+            "dataType": "int64",
+            "sourceColumn": "line_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Line of the ordered product."
+          },
+          {
+            "name": "Customer Key",
+            "dataType": "int64",
+            "sourceColumn": "customer_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Customer. -1 when missing (rule S02)."
+          },
+          {
+            "name": "Product Key",
+            "dataType": "int64",
+            "sourceColumn": "product_key",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "Ordered product."
+          },
+          {
+            "name": "Source Order ID",
+            "dataType": "string",
+            "sourceColumn": "source_order_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "order_id of the source file, for example SO000123. Unique."
+          },
+          {
+            "name": "Order Status",
+            "dataType": "string",
+            "sourceColumn": "order_status",
+            "summarizeBy": "none",
+            "description": "Open, Delivered or Cancelled. Changes over time: the row is updated by MERGE."
+          },
+          {
+            "name": "Qty Ordered",
+            "dataType": "int64",
+            "sourceColumn": "qty_ordered",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Units ordered. Always > 0."
+          },
+          {
+            "name": "Qty Delivered",
+            "dataType": "int64",
+            "sourceColumn": "qty_delivered",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "Units delivered. 0 for Open and Cancelled orders; can be lower than qty_ordered (short delivery)."
+          },
+          {
+            "name": "Unit Price",
+            "dataType": "double",
+            "sourceColumn": "unit_price",
+            "summarizeBy": "none",
+            "description": "Price per unit on this order."
+          },
+          {
+            "name": "Order Amount",
+            "dataType": "double",
+            "sourceColumn": "order_amount",
+            "summarizeBy": "none",
+            "description": "Computed: qty_ordered  unit_price."
+          },
+          {
+            "name": "Delivered Amount",
+            "dataType": "double",
+            "sourceColumn": "delivered_amount",
+            "summarizeBy": "none",
+            "description": "Computed: qty_delivered  unit_price."
+          },
+          {
+            "name": "Days Late",
+            "dataType": "int64",
+            "sourceColumn": "days_late",
+            "summarizeBy": "none",
+            "formatString": "#,0",
+            "description": "delivery date - promised date. Negative = early. NULL until delivered."
+          },
+          {
+            "name": "Is On Time",
+            "dataType": "boolean",
+            "sourceColumn": "is_on_time",
+            "summarizeBy": "none",
+            "description": "1 if delivered on or before the promised date, 0 if later, NULL until delivered."
+          },
+          {
+            "name": "Etl Batch ID",
+            "dataType": "int64",
+            "sourceColumn": "etl_batch_id",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "formatString": "#,0",
+            "description": "ETL run that loaded (or last updated) this row. Lineage back to etl.etl_batch."
+          },
+          {
+            "name": "Source Load Date",
+            "dataType": "dateTime",
+            "sourceColumn": "source_load_date",
+            "summarizeBy": "none",
+            "isHidden": true,
+            "description": "Date the source system delivered the row. Used for the incremental load. For fact_sales it is the order's last_updated_date."
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Partition",
+            "dataView": "full",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Source = #\"SQL/AMIRHOSEIN-LPC\\SQLSERVER2022;ManufacturingBI\",",
+                "    dwh_fact_sales = Source{[Schema=\"dwh\",Item=\"fact_sales\"]}[Data]",
+                "in",
+                "    dwh_fact_sales"
+              ]
+            }
+          }
+        ],
+        "description": "Customer orders (accumulating snapshot). Grain: one order. Rows after a full load of the sample data: 7,097."
+      }
+    ],
+    "relationships": [
+      {
+        "name": "Production_DateKey_Date",
+        "fromTable": "Production",
+        "fromColumn": "Date Key",
+        "toTable": "Date",
+        "toColumn": "Date Key"
+      },
+      {
+        "name": "Production_LineKey_Line",
+        "fromTable": "Production",
+        "fromColumn": "Line Key",
+        "toTable": "Line",
+        "toColumn": "Line Key"
+      },
+      {
+        "name": "Production_MachineKey_Machine",
+        "fromTable": "Production",
+        "fromColumn": "Machine Key",
+        "toTable": "Machine",
+        "toColumn": "Machine Key"
+      },
+      {
+        "name": "Production_ShiftKey_Shift",
+        "fromTable": "Production",
+        "fromColumn": "Shift Key",
+        "toTable": "Shift",
+        "toColumn": "Shift Key"
+      },
+      {
+        "name": "Production_ProductKey_Product",
+        "fromTable": "Production",
+        "fromColumn": "Product Key",
+        "toTable": "Product",
+        "toColumn": "Product Key"
+      },
+      {
+        "name": "Downtime_DateKey_Date",
+        "fromTable": "Downtime",
+        "fromColumn": "Date Key",
+        "toTable": "Date",
+        "toColumn": "Date Key"
+      },
+      {
+        "name": "Downtime_LineKey_Line",
+        "fromTable": "Downtime",
+        "fromColumn": "Line Key",
+        "toTable": "Line",
+        "toColumn": "Line Key"
+      },
+      {
+        "name": "Downtime_MachineKey_Machine",
+        "fromTable": "Downtime",
+        "fromColumn": "Machine Key",
+        "toTable": "Machine",
+        "toColumn": "Machine Key"
+      },
+      {
+        "name": "Downtime_ShiftKey_Shift",
+        "fromTable": "Downtime",
+        "fromColumn": "Shift Key",
+        "toTable": "Shift",
+        "toColumn": "Shift Key"
+      },
+      {
+        "name": "Downtime_StopReasonKey_StopReason",
+        "fromTable": "Downtime",
+        "fromColumn": "Stop Reason Key",
+        "toTable": "Stop Reason",
+        "toColumn": "Stop Reason Key"
+      },
+      {
+        "name": "Defect_DateKey_Date",
+        "fromTable": "Defect",
+        "fromColumn": "Date Key",
+        "toTable": "Date",
+        "toColumn": "Date Key"
+      },
+      {
+        "name": "Defect_LineKey_Line",
+        "fromTable": "Defect",
+        "fromColumn": "Line Key",
+        "toTable": "Line",
+        "toColumn": "Line Key"
+      },
+      {
+        "name": "Defect_MachineKey_Machine",
+        "fromTable": "Defect",
+        "fromColumn": "Machine Key",
+        "toTable": "Machine",
+        "toColumn": "Machine Key"
+      },
+      {
+        "name": "Defect_ShiftKey_Shift",
+        "fromTable": "Defect",
+        "fromColumn": "Shift Key",
+        "toTable": "Shift",
+        "toColumn": "Shift Key"
+      },
+      {
+        "name": "Defect_ProductKey_Product",
+        "fromTable": "Defect",
+        "fromColumn": "Product Key",
+        "toTable": "Product",
+        "toColumn": "Product Key"
+      },
+      {
+        "name": "Defect_DefectTypeKey_DefectType",
+        "fromTable": "Defect",
+        "fromColumn": "Defect Type Key",
+        "toTable": "Defect Type",
+        "toColumn": "Defect Type Key"
+      },
+      {
+        "name": "Sales_OrderDateKey_Date",
+        "fromTable": "Sales",
+        "fromColumn": "Order Date Key",
+        "toTable": "Date",
+        "toColumn": "Date Key"
+      },
+      {
+        "name": "Sales_LineKey_Line",
+        "fromTable": "Sales",
+        "fromColumn": "Line Key",
+        "toTable": "Line",
+        "toColumn": "Line Key"
+      },
+      {
+        "name": "Sales_CustomerKey_Customer",
+        "fromTable": "Sales",
+        "fromColumn": "Customer Key",
+        "toTable": "Customer",
+        "toColumn": "Customer Key"
+      },
+      {
+        "name": "Sales_ProductKey_Product",
+        "fromTable": "Sales",
+        "fromColumn": "Product Key",
+        "toTable": "Product",
+        "toColumn": "Product Key"
+      },
+      {
+        "name": "Sales_PromisedDateKey_Date",
+        "fromTable": "Sales",
+        "fromColumn": "Promised Date Key",
+        "toTable": "Date",
+        "toColumn": "Date Key",
+        "isActive": false
+      },
+      {
+        "name": "Sales_DeliveryDateKey_Date",
+        "fromTable": "Sales",
+        "fromColumn": "Delivery Date Key",
+        "toTable": "Date",
+        "toColumn": "Date Key",
+        "isActive": false
+      },
+      {
+        "name": "MachineReading_ProductTypeKey_ProductType",
+        "fromTable": "Machine Reading",
+        "fromColumn": "Product Type Key",
+        "toTable": "Product Type",
+        "toColumn": "Product Type Key"
+      }
+    ],
     "annotations": [
       {
         "name": "ClientCompatibilityLevel",
